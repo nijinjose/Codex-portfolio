@@ -174,30 +174,30 @@ permalink: /
     <article class="stack-group reveal">
       <div class="stack-group-head"><span>01</span><h3>Model</h3></div>
       <div class="logo-grid">
-        <div class="tech-logo"><span class="tech-mark" aria-hidden="true">PY</span><span class="tech-label">Python</span></div>
-        <div class="tech-logo"><span class="tech-mark" aria-hidden="true">PT</span><span class="tech-label">PyTorch</span></div>
-        <div class="tech-logo"><span class="tech-mark" aria-hidden="true">SK</span><span class="tech-label">scikit-learn</span></div>
-        <div class="tech-logo"><span class="tech-mark" aria-hidden="true">XG</span><span class="tech-label">XGBoost</span></div>
+        <div class="tech-logo"><img src="https://cdn.simpleicons.org/python/dfe7ef" width="22" height="22" loading="lazy" decoding="async" alt="Python logo"><span>Python</span></div>
+        <div class="tech-logo"><img src="https://cdn.simpleicons.org/pytorch/dfe7ef" width="22" height="22" loading="lazy" decoding="async" alt="PyTorch logo"><span>PyTorch</span></div>
+        <div class="tech-logo"><img src="https://cdn.simpleicons.org/scikitlearn/dfe7ef" width="22" height="22" loading="lazy" decoding="async" alt="scikit-learn logo"><span>scikit-learn</span></div>
+        <div class="tech-logo"><img src="https://cdn.simpleicons.org/xgboost/dfe7ef" width="22" height="22" loading="lazy" decoding="async" alt="XGBoost logo"><span>XGBoost</span></div>
       </div>
     </article>
 
     <article class="stack-group reveal">
       <div class="stack-group-head"><span>02</span><h3>Ship</h3></div>
       <div class="logo-grid">
-        <div class="tech-logo"><span class="tech-mark" aria-hidden="true">DK</span><span class="tech-label">Docker</span></div>
-        <div class="tech-logo"><span class="tech-mark tech-mark-wide" aria-hidden="true">K8S</span><span class="tech-label">Kubernetes</span></div>
-        <div class="tech-logo"><span class="tech-mark" aria-hidden="true">CI</span><span class="tech-label">CI / CD</span></div>
-        <div class="tech-logo"><span class="tech-mark" aria-hidden="true">MF</span><span class="tech-label">MLflow</span></div>
+        <div class="tech-logo"><img src="https://cdn.simpleicons.org/docker/dfe7ef" width="22" height="22" loading="lazy" decoding="async" alt="Docker logo"><span>Docker</span></div>
+        <div class="tech-logo"><img src="https://cdn.simpleicons.org/kubernetes/dfe7ef" width="22" height="22" loading="lazy" decoding="async" alt="Kubernetes logo"><span>Kubernetes</span></div>
+        <div class="tech-logo"><img src="https://cdn.simpleicons.org/githubactions/dfe7ef" width="22" height="22" loading="lazy" decoding="async" alt="GitHub Actions logo"><span>CI / CD</span></div>
+        <div class="tech-logo"><img src="https://cdn.simpleicons.org/mlflow/dfe7ef" width="22" height="22" loading="lazy" decoding="async" alt="MLflow logo"><span>MLflow</span></div>
       </div>
     </article>
 
     <article class="stack-group reveal">
       <div class="stack-group-head"><span>03</span><h3>Operate</h3></div>
       <div class="logo-grid">
-        <div class="tech-logo"><span class="tech-mark" aria-hidden="true">AZ</span><span class="tech-label">Azure</span></div>
-        <div class="tech-logo"><span class="tech-mark tech-mark-wide" aria-hidden="true">AWS</span><span class="tech-label">AWS</span></div>
-        <div class="tech-logo"><span class="tech-mark" aria-hidden="true">DB</span><span class="tech-label">Databricks</span></div>
-        <div class="tech-logo"><span class="tech-mark" aria-hidden="true">GF</span><span class="tech-label">Observe</span></div>
+        <div class="tech-logo"><img src="https://cdn.simpleicons.org/microsoftazure/dfe7ef" width="22" height="22" loading="lazy" decoding="async" alt="Microsoft Azure logo"><span>Azure</span></div>
+        <div class="tech-logo"><img src="https://cdn.simpleicons.org/amazonwebservices/dfe7ef" width="22" height="22" loading="lazy" decoding="async" alt="Amazon Web Services logo"><span>AWS</span></div>
+        <div class="tech-logo"><img src="https://cdn.simpleicons.org/databricks/dfe7ef" width="22" height="22" loading="lazy" decoding="async" alt="Databricks logo"><span>Databricks</span></div>
+        <div class="tech-logo"><img src="https://cdn.simpleicons.org/grafana/dfe7ef" width="22" height="22" loading="lazy" decoding="async" alt="Grafana logo"><span>Observe</span></div>
       </div>
     </article>
   </div>
