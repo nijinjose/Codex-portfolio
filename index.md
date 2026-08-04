@@ -1,410 +1,266 @@
 ---
-layout: about
-title: About
+layout: default
+title: "ML systems that survive production"
+description: "Nijin Jose builds reliable, responsible machine learning platforms across Azure, AWS and Kubernetes."
 permalink: /
 ---
 
-<div class="social-icons">
-  {% if site.email %}<a href="mailto:{{ site.email }}"><i class="fas fa-envelope"></i></a>{% endif %}
-  {% if site.linkedin_username %}<a href="https://www.linkedin.com/in/{{ site.linkedin_username }}"><i class="fab fa-linkedin"></i></a>{% endif %}
-  {% if site.github_username %}<a href="https://github.com/{{ site.github_username }}"><i class="fab fa-github"></i></a>{% endif %}
-  
-</div>
-
-<div class="row justify-content-center">
-    <div class="col-md-8 text-center">
-        <h1 class="mt-4">NIJIN JOSE</h1>
-        <p class="lead mb-5">Data Scientist & Machine Learning Engineer</p>
-        <p>
-            <a href="mailto:nijinxose@gmail.com">Email</a> | 
-            <a href="https://linkedin.com/in/nijinjose">LinkedIn</a> | 
-            <a href="https://github.com/nijinjose">GitHub</a> | 
-            <a href="https://scholar.google.com/citations?user=7e7_dq0AAAAJ"><i class="ai ai-google-scholar"></i> Google Scholar</a>
-        </p>
+<section class="hero shell">
+  <div class="hero-copy">
+    <div class="availability"><span></span> London, UK · Building production AI systems</div>
+    <p class="eyebrow">ML SYSTEMS / MLOPS / RESPONSIBLE AI</p>
+    <h1>I build machine learning systems that <em>survive production.</em></h1>
+    <p class="hero-lede">I’m Nijin Jose, a data scientist and MLOps engineer focused on the difficult part after a model works: making it scalable, observable, compliant and useful.</p>
+    <div class="hero-actions">
+      <a class="button button-primary" href="#work">Explore selected work <span aria-hidden="true">↓</span></a>
+      <a class="button button-secondary" href="{{ '/writing/' | relative_url }}">Read engineering notes <span aria-hidden="true">↗</span></a>
     </div>
-</div>
+    <div class="hero-links" aria-label="Profile links">
+      <a href="https://github.com/{{ site.github_username }}">GitHub</a>
+      <a href="https://linkedin.com/in/{{ site.linkedin_username }}">LinkedIn</a>
+      <a href="{{ site.scholar_url }}">Google Scholar</a>
+      <a href="mailto:{{ site.email }}">Email</a>
+    </div>
+  </div>
 
-<div class="row">
-    <div class="col-md-12">
-        <div class="alert alert-light">
-            <p>I specialize in developing and operationalizing robust machine learning models and scalable AI systems that drive real-world impact. With a proven background in data science, MLOps, and cloud infrastructure, I am passionate about building AI solutions that are not only powerful and efficient but also scalable, compliant, and trustworthy.🤖🚀
-            </p>
+  <div class="hero-visual" aria-label="A production machine-learning system from data to monitored decisions">
+    <div class="system-frame">
+      <div class="system-frame-head">
+        <span><i></i>PRODUCTION LOOP</span>
+        <small>LIVE / 04</small>
+      </div>
+      <div class="system-map" aria-hidden="true">
+        <div class="map-rail rail-one"></div>
+        <div class="map-rail rail-two"></div>
+        <div class="map-node node-data"><span>01</span><strong>DATA</strong><small>validated</small></div>
+        <div class="map-node node-model"><span>02</span><strong>MODEL</strong><small>versioned</small></div>
+        <div class="map-node node-serve"><span>03</span><strong>SERVE</strong><small>controlled</small></div>
+        <div class="map-node node-observe"><span>04</span><strong>OBSERVE</strong><small>actionable</small></div>
+        <div class="map-core"><span>ML</span><i></i><i></i><i></i></div>
+      </div>
+      <div class="system-readout">
+        <div><span>LATENCY</span><strong>42 ms</strong></div>
+        <div><span>DRIFT</span><strong>NOMINAL</strong></div>
+        <div><span>RELEASE</span><strong>CONTROLLED</strong></div>
+      </div>
+    </div>
+    <div class="signal-card signal-top"><span>SYSTEM</span><strong>ONLINE</strong></div>
+    <div class="signal-card signal-bottom"><span>FEEDBACK</span><strong>CLOSED</strong></div>
+  </div>
+</section>
+
+<section class="proof-strip" aria-label="Selected impact">
+  <div class="shell proof-grid">
+    <div><strong>£120K</strong><span>annual revenue impact</span></div>
+    <div><strong>40%</strong><span>analytics adoption lift</span></div>
+    <div><strong>82%</strong><span>vision detection accuracy</span></div>
+    <div><strong>AWS + Azure</strong><span>production cloud delivery</span></div>
+  </div>
+</section>
+
+<section class="section shell" id="work">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">01 / Selected work</p>
+      <h2>Systems with a job to do.</h2>
+    </div>
+    <p>Small enough to understand. Real enough to learn from. Every project is framed around the operational problem, not a demo screenshot.</p>
+  </div>
+
+  <div class="project-grid">
+    {% assign featured_projects = site.projects | sort: 'importance' %}
+    {% for project in featured_projects %}
+      <article class="project-card reveal">
+        <div class="project-card-top">
+          <span class="project-number">0{{ forloop.index }}</span>
+          <span class="project-state"><i></i>{{ project.status | default: 'shipped' }}</span>
         </div>
-    </div>
-</div>
-<hr class="my-5" />
-
-<div class="row align-items-center mb-5">
-    <div class="col-md-2 text-center">
-        <div class="company-logo p-3">
-            <!-- Markerstudy logo placeholder -->
-            <img src="/assets/img/companies/msg.jpg" alt="Markerstudy Logo" class="company-logo" style="max-width: 100px; max-height: 30px; object-fit: contain;" />
+        <div class="project-icon" aria-hidden="true">
+          {% if project.icon == 'banking' %}£{% else %}TXT{% endif %}
         </div>
-    </div>
-    <div class="col-md-10">
-        <h3>Senior Data Science and MLOps Analyst</h3>
-        <h4 class="text-muted">Markerstudy Group, London, UK</h4>
-        <p class="text-muted">Dec 2023 - Present</p>
-        <p>At Markerstudy Group,I lead risk-prediction work and full-stack MLOps. Re-engineering our gradient-boost model unlocked £120K in annual revenue uplift and a significant lift in pricing accuracy. Partnering with actuarial and pricing teams, I wrapped this work in a regulation-proof validation and Responsible AI framework.<br>
-On the infrastructure side, I built a more scalable and auditable system by deploying containerized services on Kubernetes (AKS) and establishing a hardened Azure DevOps CI/CD pipeline with load tests and license-scanning automation built in.<br>
-After authoring our MLOps maturity assessment to identify critical gaps, I recommended—and now spearhead—a cloud-native Azure platform redesign. I am currently leading the migration of on-premises workloads and rolling out automated retraining pipelines to create a transparent, compliant, and reproducible ML platform at scale.</p>
-    </div>
-</div>
-
-<div class="row align-items-center mb-5">
-    <div class="col-md-2 text-center">
-        <div class="company-logo p-3">
-            <!-- Capgemini logo placeholder -->
-            <span class="display-4">🔷</span>
+        <p class="project-type">{{ project.category | default: 'Applied AI' }} · {{ project.date | date: '%Y' }}</p>
+        <h3><a href="{{ project.url | relative_url }}">{{ project.title }}</a></h3>
+        <p>{{ project.description }}</p>
+        <div class="tag-list">
+          {% for tag in project.tags limit: 4 %}<span>{{ tag }}</span>{% endfor %}
         </div>
-    </div>
-    <div class="col-md-10">
-        <h3>Associate Consultant - Data Scientist and MLOps</h3>
-<h4 class="text-muted">Capgemini Invent, Bangalore, India</h4>
-<p class="text-muted">July 2022 – July 2023</p>
-<p>Consulting gave me a crash course in delivering ML at enterprise scale. For Michelin I developed an inspection module that halved manual review time, and I helped several clients introduce Evidently-based drift monitoring to keep production models honest.<br>
-A highlight was co-writing a build-versus-buy MLOps playbook that is still used by Fortune 500 teams. I also contributed to an internal tool that records the carbon footprint of ML pipelines—useful when “efficient” has to mean both fast and sustainable.</p>
-    </div>
-</div>
+        <a class="card-link" href="{{ project.url | relative_url }}">Read case study <span aria-hidden="true">↗</span></a>
+      </article>
+    {% endfor %}
+  </div>
 
-<div class="row align-items-center mb-5">
-    <div class="col-md-2 text-center">
-        <div class="company-logo p-3">
-            <!-- ITTStar logo placeholder -->
-            <span class="display-4">🔍</span>
+  <div class="section-action"><a class="text-link" href="{{ '/projects/' | relative_url }}">View all project details <span aria-hidden="true">→</span></a></div>
+</section>
+
+<section class="section section-lined" id="experience">
+  <div class="shell">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">02 / Experience</p>
+        <h2>A chronology of shipped systems.</h2>
+      </div>
+      <p>Dates, context and evidence—without turning a résumé into a wall of badges.</p>
+    </div>
+
+    <div class="timeline">
+      <article class="timeline-item reveal">
+        <div class="timeline-date">2023 — NOW</div>
+        <div class="timeline-logo brand-monogram brand-wide" aria-hidden="true">MSG</div>
+        <div class="timeline-copy">
+          <p class="role-company">Markerstudy Group · London</p>
+          <h3>Senior Data Science & MLOps Analyst</h3>
+          <p>Leading risk-prediction and platform work across modelling, validation and full-stack MLOps.</p>
+          <ul>
+            <li>Re-engineered a gradient-boost risk model, unlocking £120K in annual revenue impact and improved pricing accuracy.</li>
+            <li>Built a hardened Azure DevOps delivery path with load testing and licence scanning around AKS deployments.</li>
+            <li>Authored the team’s MLOps maturity assessment and now lead a cloud-native Azure platform redesign.</li>
+          </ul>
         </div>
-    </div>
-    <div class="col-md-10">
-        <h3>Associate Data Scientist</h3>
-        <h4 class="text-muted">ITTStar Consulting LLC, Bangalore, India</h4>
-        <p class="text-muted">March 2021 – May 2022</p>
-        <p>Developed predictive models using AWS HealthLake that improved insurance cost estimation accuracy. Built a computer vision solution with Amazon Rekognition that achieved 82% detection accuracy for retail inventory management.<br>
-Created intuitive dashboards using Amazon QuickSight and AWS Glue that transformed raw data into actionable insights. Proud to have driven a 40% increase in analytics engagement among stakeholders through data-driven implementation strategies.</p>    </div>
-</div>
+      </article>
 
-<div class="row align-items-center mb-5">
-    <div class="col-md-2 text-center">
-        <div class="company-logo p-3">
-            <!-- Ethna Attributes logo placeholder -->
-            <span class="display-4">🔹</span>
+      <article class="timeline-item reveal">
+        <div class="timeline-date">2022 — 2023</div>
+        <div class="timeline-logo brand-monogram brand-wide" aria-hidden="true">CAP</div>
+        <div class="timeline-copy">
+          <p class="role-company">Capgemini Invent · Bangalore</p>
+          <h3>Associate Consultant — Data Science & MLOps</h3>
+          <p>Delivered ML systems in enterprise environments where maintainability, adoption and governance mattered as much as model quality.</p>
+          <ul>
+            <li>Developed a Michelin inspection module that halved manual review time.</li>
+            <li>Introduced Evidently-based drift monitoring and co-authored an enterprise build-versus-buy MLOps playbook.</li>
+            <li>Contributed to tooling that measures the carbon footprint of ML pipelines.</li>
+          </ul>
         </div>
-    </div>
-    <div class="col-md-10">
-        <h3>Engineering Intern</h3>
-        <h4 class="text-muted">Ethna Attributes Soft Technologies Pvt Ltd, Chennai, India</h4>
-        <p class="text-muted">Aug 2019 – June 2020</p>
-        <ul class="list-unstyled">
-            <li>• Developed SOTA Machine learning models for predictive maintenance (tool wear analysis), reducing waste and improving tool utilization. Research published and presented at International Conference.</li>
-        </ul>
-    </div>
-</div>
+      </article>
 
-<hr class="my-5" />
-
-<!-- Projects Section -->
-<section id="projects" class="py-5">
-  <div class="container">
-    <h2 class="text-center mb-5">Personal Projects</h2>
-    <div class="row row-cols-1 row-cols-md-2 g-4">
-      {% for project in site.projects %}
-        <div class="col">
-          <div class="card h-100 shadow-sm">
-            <div class="card-body">
-              <h5 class="card-title">{{ project.title }}</h5>
-              <p class="card-text">{{ project.description }}</p>
-              <a href="{{ project.url | relative_url }}" class="btn btn-primary">View Project</a>
-            </div>
-          </div>
+      <article class="timeline-item reveal">
+        <div class="timeline-date">2021 — 2022</div>
+        <div class="timeline-logo brand-monogram">IT</div>
+        <div class="timeline-copy">
+          <p class="role-company">ITTStar Consulting · Bangalore</p>
+          <h3>Associate Data Scientist</h3>
+          <p>Worked across healthcare data, computer vision and business intelligence on AWS.</p>
+          <ul>
+            <li>Built HealthLake-based predictive models for insurance cost estimation.</li>
+            <li>Delivered a Rekognition vision workflow with 82% detection accuracy.</li>
+            <li>Raised analytics engagement by 40% through QuickSight and Glue dashboards.</li>
+          </ul>
         </div>
+      </article>
+
+      <article class="timeline-item reveal">
+        <div class="timeline-date">2019 — 2020</div>
+        <div class="timeline-logo brand-monogram">EA</div>
+        <div class="timeline-copy">
+          <p class="role-company">Ethna Attributes · Chennai</p>
+          <h3>Engineering Intern</h3>
+          <p>Developed machine-learning approaches for predictive maintenance and tool-wear analysis, leading to published conference research.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section shell" id="stack">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">03 / Working stack</p>
+      <h2>Tools are choices, not identity.</h2>
+    </div>
+    <p>A deliberately small set of technologies for modelling, delivery, observability and governance.</p>
+  </div>
+
+  <div class="stack-grid">
+    <article class="stack-group reveal">
+      <div class="stack-group-head"><span>01</span><h3>Model</h3></div>
+      <div class="logo-grid">
+        <div class="tech-logo"><img src="https://cdn.simpleicons.org/python/dfe7ef" width="22" height="22" loading="lazy" decoding="async" alt="Python logo"><span>Python</span></div>
+        <div class="tech-logo"><img src="https://cdn.simpleicons.org/pytorch/dfe7ef" width="22" height="22" loading="lazy" decoding="async" alt="PyTorch logo"><span>PyTorch</span></div>
+        <div class="tech-logo"><img src="https://cdn.simpleicons.org/scikitlearn/dfe7ef" width="22" height="22" loading="lazy" decoding="async" alt="scikit-learn logo"><span>scikit-learn</span></div>
+        <div class="tech-logo"><img src="https://cdn.simpleicons.org/xgboost/dfe7ef" width="22" height="22" loading="lazy" decoding="async" alt="XGBoost logo"><span>XGBoost</span></div>
+      </div>
+    </article>
+
+    <article class="stack-group reveal">
+      <div class="stack-group-head"><span>02</span><h3>Ship</h3></div>
+      <div class="logo-grid">
+        <div class="tech-logo"><img src="https://cdn.simpleicons.org/docker/dfe7ef" width="22" height="22" loading="lazy" decoding="async" alt="Docker logo"><span>Docker</span></div>
+        <div class="tech-logo"><img src="https://cdn.simpleicons.org/kubernetes/dfe7ef" width="22" height="22" loading="lazy" decoding="async" alt="Kubernetes logo"><span>Kubernetes</span></div>
+        <div class="tech-logo"><img src="https://cdn.simpleicons.org/githubactions/dfe7ef" width="22" height="22" loading="lazy" decoding="async" alt="GitHub Actions logo"><span>CI / CD</span></div>
+        <div class="tech-logo"><img src="https://cdn.simpleicons.org/mlflow/dfe7ef" width="22" height="22" loading="lazy" decoding="async" alt="MLflow logo"><span>MLflow</span></div>
+      </div>
+    </article>
+
+    <article class="stack-group reveal">
+      <div class="stack-group-head"><span>03</span><h3>Operate</h3></div>
+      <div class="logo-grid">
+        <div class="tech-logo"><img src="https://cdn.simpleicons.org/microsoftazure/dfe7ef" width="22" height="22" loading="lazy" decoding="async" alt="Microsoft Azure logo"><span>Azure</span></div>
+        <div class="tech-logo"><img src="https://cdn.simpleicons.org/amazonwebservices/dfe7ef" width="22" height="22" loading="lazy" decoding="async" alt="Amazon Web Services logo"><span>AWS</span></div>
+        <div class="tech-logo"><img src="https://cdn.simpleicons.org/databricks/dfe7ef" width="22" height="22" loading="lazy" decoding="async" alt="Databricks logo"><span>Databricks</span></div>
+        <div class="tech-logo"><img src="https://cdn.simpleicons.org/grafana/dfe7ef" width="22" height="22" loading="lazy" decoding="async" alt="Grafana logo"><span>Observe</span></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="section writing-section" id="writing">
+  <div class="shell">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">04 / Field notes</p>
+        <h2>Writing to make the work legible.</h2>
+      </div>
+      <p>Practical notes about production ML, platform decisions and what changes when models meet real organisations.</p>
+    </div>
+
+    <div class="writing-list">
+      {% for post in site.posts limit: 3 %}
+        <a class="writing-row reveal" href="{{ post.url | relative_url }}">
+          <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%d.%m.%Y' }}</time>
+          <div><h3>{{ post.title }}</h3><p>{{ post.description }}</p></div>
+          <span>{{ post.content | number_of_words | divided_by: 200 | plus: 1 }} min <b aria-hidden="true">↗</b></span>
+        </a>
       {% endfor %}
     </div>
+    <div class="section-action"><a class="text-link" href="{{ '/writing/' | relative_url }}">Browse all notes <span aria-hidden="true">→</span></a></div>
   </div>
 </section>
 
-<hr class="my-5" />
-
-<section id="skills" class="py-5 bg-white">
-  <div class="container">
-    <h2 class="text-center mb-4">Technical Skills</h2>
-    <div class="row">
-      <div class="col-md-6 mb-4">
-        <div class="card h-100 shadow-sm">
-          <div class="card-body">
-            <h5 class="card-title">Languages & ML Libraries</h5>
-            <p>Python (pandas, NumPy, SciPy), SQL; scikit-learn, LightGBM, XGBoost, PyTorch; familiar with TensorFlow/Keras</p>
-          </div>
-        </div>
-      </div>
-      <div class="col-md-6 mb-4">
-        <div class="card h-100 shadow-sm">
-          <div class="card-body">
-            <h5 class="card-title">Machine Learning & Deep Learning</h5>
-            <p>Predictive Modeling, Classification & Regression, Computer Vision (OpenCV, Rekognition), Time Series Forecasting, NLP (basic LLM and APIs integration and experience, Gemini Flash 2.0, xAI Grok)</p>
-          </div>
-        </div>
-      </div>
-      <div class="col-md-6 mb-4">
-        <div class="card h-100 shadow-sm">
-          <div class="card-body">
-            <h5 class="card-title">MLOps</h5>
-            <p>MLflow, Optuna, Docker, Kubernetes, Great Expectations, CI/CD Pipelines, Model Monitoring, Evidently AI</p>
-          </div>
-        </div>
-      </div>
-      <div class="col-md-6 mb-4">
-        <div class="card h-100 shadow-sm">
-          <div class="card-body">
-            <h5 class="card-title">Cloud Platforms</h5>
-            <p>AWS (SageMaker, S3, Lambda, Glue, Athena), Azure (Azure ML, DevOps, AKS, Databricks)</p>
-          </div>
-        </div>
-      </div>
-      <div class="col-md-6 mb-4">
-        <div class="card h-100 shadow-sm">
-          <div class="card-body">
-            <h5 class="card-title">Data Engineering</h5>
-            <p>Pandas, NumPy, PySpark, ETL, Statistical Analysis, Feature Engineering</p>
-          </div>
-        </div>
-      </div>
-      <div class="col-md-6 mb-4">
-        <div class="card h-100 shadow-sm">
-          <div class="card-body">
-            <h5 class="card-title">Programming & Tools</h5>
-            <p>Python, SQL, Git, REST APIs, Postman, Jupyter, Docker</p>
-          </div>
-        </div>
-      </div>
-      <div class="col-md-6 mb-4">
-        <div class="card h-100 shadow-sm">
-          <div class="card-body">
-            <h5 class="card-title">Visualization Tools</h5>
-            <p>Amazon QuickSight, Power BI, Streamlit, Matplotlib, Seaborn</p>
-          </div>
-        </div>
+<section class="section shell" id="about">
+  <div class="about-grid">
+    <div>
+      <p class="eyebrow">05 / About</p>
+      <h2>From mechanical systems to machine-learning systems.</h2>
+    </div>
+    <div class="about-copy">
+      <p class="about-lede">My engineering background taught me to care about tolerances, failure modes and what happens outside the lab. I bring the same instinct to ML.</p>
+      <p>I work across modelling and infrastructure: from validation and Responsible AI to containerised serving, automated retraining and production monitoring. The goal is not a clever pipeline. It is a system a team can understand, operate and trust.</p>
+      <div class="principle-grid">
+        <div><span>01</span><strong>Evidence over theatre</strong><p>Show outcomes, constraints and trade-offs.</p></div>
+        <div><span>02</span><strong>Own the lifecycle</strong><p>Training is one stage in a much larger loop.</p></div>
+        <div><span>03</span><strong>Design for trust</strong><p>Reliability and governance are product features.</p></div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- Education Section -->
-<section id="education" class="py-5">
-  <div class="container">
-    <h2 class="text-center mb-5">Education</h2>
-    <div class="row">
-      <!-- M.Tech -->
-      <div class="col-md-6 mb-4">
-        <div class="card h-100 shadow-sm custom-card">
-          <div class="card-body d-flex align-items-center">
-            <i class="fas fa-university fa-3x text-primary me-3"></i>
-            <div>
-              <h5 class="card-title">Masters in CAD/CAM/CAE (M.Tech)</h5>
-              <h6 class="card-subtitle mb-2 text-muted">Vellore Institute of Technology (VIT University)</h6>
-              <p class="card-text"><small class="text-muted">2018-2020 | Chennai, India | CGPA: 8.61/10</small></p>
-              <p class="card-text"><small class="text-muted">Relevant Coursework: IoT, Product development, Mathematics Methods, and Modeling</small></p>
-            </div>
-          </div>
-        </div>
-      </div>
-      <!-- B.E. -->
-      <div class="col-md-6 mb-4">
-        <div class="card h-100 shadow-sm custom-card">
-          <div class="card-body d-flex align-items-center">
-            <i class="fas fa-graduation-cap fa-3x text-success me-3"></i>
-            <div>
-              <h5 class="card-title">Bachelor of Engineering (B.E) in Mechanical Engineering</h5>
-              <h6 class="card-subtitle mb-2 text-muted">Christian College of Engineering & Technology</h6>
-              <p class="card-text"><small class="text-muted">2011-2015 | Bhilai, India | CGPA: 7.99/10</small></p>
-            </div>
-          </div>
-        </div>
-      </div>
+<section class="section research-section">
+  <div class="shell">
+    <div class="section-heading compact-heading">
+      <div><p class="eyebrow">06 / Research & speaking</p><h2>Earlier signals.</h2></div>
+    </div>
+    <div class="research-grid">
+      <article><span>JOURNAL · 2020</span><h3>Free vibration analysis of an aluminium honeycomb sandwich panel filled with CFRP tubes</h3><p>Australian Journal of Mechanical Engineering · numerical study.</p></article>
+      <article><span>CONFERENCE · 2020</span><h3>Machine-learning classification for tool-wear modelling</h3><p>A comparative predictive-maintenance study presented at IConACES.</p></article>
+      <article><span>TECHNICAL TALK</span><h3>AWS HealthLake webinar</h3><p>Technical speaker on healthcare data analytics and applied machine learning.</p></article>
     </div>
   </div>
 </section>
 
-<!-- Certifications Section -->
-<section id="certifications" class="py-5 bg-light">
-  <div class="container">
-    <h2 class="text-center mb-5">Certifications</h2>
-    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-2 g-4">
-      <!-- Certification 1 -->
-      <div class="col">
-        <div class="card h-100 shadow-sm custom-card cert-card">
-          <div class="card-body">
-            <div class="d-flex align-items-center mb-2">
-              <i class="fab fa-aws fa-2x text-warning me-3"></i>
-              <h5 class="card-title mb-0">AWS Certified Machine Learning Specialist</h5>
-            </div>
-            <p class="card-text">Advanced certification validating expertise in designing, implementing, and maintaining ML solutions using AWS technologies.</p>
-          </div>
-        </div>
-      </div>
-      <!-- Certification 2 -->
-      <div class="col">
-        <div class="card h-100 shadow-sm custom-card cert-card">
-          <div class="card-body">
-            <div class="d-flex align-items-center mb-2">
-              <i class="fab fa-microsoft fa-2x text-info me-3"></i>
-              <h5 class="card-title mb-0">Microsoft Certified: Azure Data Scientist Associate</h5>
-            </div>
-            <p class="card-text">Validated expertise in using Azure services to implement and run machine learning workloads on Azure.</p>
-          </div>
-        </div>
-      </div>
-      <!-- Certification 3 -->
-      <div class="col">
-        <div class="card h-100 shadow-sm custom-card cert-card">
-          <div class="card-body">
-            <div class="d-flex align-items-center mb-2">
-              <i class="fab fa-aws fa-2x text-primary me-3"></i>
-              <h5 class="card-title mb-0">AWS Cloud Practitioner</h5>
-            </div>
-            <p class="card-text">Foundational certification demonstrating understanding of AWS Cloud services, architecture, and pricing.</p>
-          </div>
-        </div>
-      </div>
-      <!-- Certification 4 -->
-      <div class="col">
-        <div class="card h-100 shadow-sm custom-card cert-card">
-          <div class="card-body">
-            <div class="d-flex align-items-center mb-2">
-              <i class="fas fa-university fa-2x text-danger me-3"></i>
-              <h5 class="card-title mb-0">Stanford Machine Learning (Coursera)</h5>
-            </div>
-            <p class="card-text">Completed comprehensive course covering fundamental machine learning concepts, algorithms, and implementation techniques.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- Languages Section -->
-<section id="languages" class="py-5">
-  <div class="container">
-    <h2 class="text-center mb-4">Languages</h2>
-    <div class="row text-center">
-      <div class="col-md-3 mb-3">
-        <div class="card h-100 shadow-sm custom-card">
-          <div class="card-body">
-            <i class="fas fa-language fa-3x text-primary mb-3"></i>
-            <h5 class="card-title">English</h5>
-            <p class="card-text">Professional Working Proficiency</p>
-          </div>
-        </div>
-      </div>
-      <div class="col-md-3 mb-3">
-        <div class="card h-100 shadow-sm custom-card">
-          <div class="card-body">
-             <i class="fas fa-language fa-3x text-success mb-3"></i>
-            <h5 class="card-title">Malayalam</h5>
-            <p class="card-text">Native Proficiency</p>
-          </div>
-        </div>
-      </div>
-      <div class="col-md-3 mb-3">
-        <div class="card h-100 shadow-sm custom-card">
-          <div class="card-body">
-             <i class="fas fa-language fa-3x text-info mb-3"></i>
-            <h5 class="card-title">Hindi</h5>
-            <p class="card-text">Professional Proficiency</p>
-          </div>
-        </div>
-      </div>
-      <div class="col-md-3 mb-3">
-        <div class="card h-100 shadow-sm custom-card">
-          <div class="card-body">
-             <i class="fas fa-language fa-3x text-warning mb-3"></i>
-            <h5 class="card-title">Tamil</h5>
-            <p class="card-text">Basic Proficiency</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- Publications Section -->
-<section id="publications" class="py-5 bg-light">
-  <div class="container">
-    <h2 class="text-center mb-5">Publications & Talks</h2>
-    <div class="row row-cols-1 row-cols-md-2 g-4">
-      <!-- Publication 1 -->
-      <div class="col">
-        <div class="card h-100 shadow-sm custom-card publication-card">
-          <div class="card-body">
-            <div class="d-flex align-items-start mb-3">
-              <i class="fas fa-file-alt fa-2x text-primary me-3 mt-1"></i>
-              <div>
-                <h5 class="card-title mb-1">Free vibration analysis of an aluminum honeycomb sandwich panel filled with CFRP tubes – Numerical study</h5>
-                <p class="card-text mb-1"><strong>Journal:</strong> Australian Journal of Mechanical engineering (2020)</p>
-                <p class="card-text"><small class="text-muted">Scopus Indexed</small></p>
-                <span class="badge bg-info me-1">Mechanical Engineering</span>
-                <span class="badge bg-secondary">Numerical Analysis</span>
-              </div>
-            </div>
-            <p class="card-text">This paper explores vibration characteristics of composite sandwich panels with carbon fiber reinforced polymer tubes.</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Publication 2 -->
-      <div class="col">
-        <div class="card h-100 shadow-sm custom-card publication-card">
-          <div class="card-body">
-            <div class="d-flex align-items-start mb-3">
-              <i class="fas fa-file-alt fa-2x text-primary me-3 mt-1"></i>
-              <div>
-                <h5 class="card-title mb-1">Machine learning classification for tool wear modeling: A comparative study</h5>
-                <p class="card-text mb-1"><strong>Conference:</strong> International Conference on Applications in Computational Engineering & Sciences (IConACES 2020)</p>
-                <p class="card-text"><small class="text-muted">ISBN: 978-93-92811-00-5</small></p>
-                <span class="badge bg-warning me-1">Machine Learning</span>
-                <span class="badge bg-danger">Tool Wear Analysis</span>
-              </div>
-            </div>
-            <p class="card-text">A comparative study of machine learning models for predicting tool wear in manufacturing processes.</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Talk -->
-      <div class="col">
-        <div class="card h-100 shadow-sm custom-card publication-card">
-          <div class="card-body">
-            <div class="d-flex align-items-start mb-3">
-              <i class="fas fa-microphone-alt fa-2x text-success me-3 mt-1"></i>
-              <div>
-                <h5 class="card-title mb-1">AWS Healthlake Webinar</h5>
-                <p class="card-text mb-1"><strong>Role:</strong> Technical Speaker</p>
-                <span class="badge bg-primary me-1">AWS</span>
-                <span class="badge bg-info">Healthcare</span>
-                <span class="badge bg-secondary">Data Analytics</span>
-              </div>
-            </div>
-            <p class="card-text">Presented technical insights on using AWS HealthLake for healthcare data analytics and machine learning applications.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- Contact Section -->
-<section id="contact" class="py-5 bg-light">
-  <div class="container">
-    <h2 class="text-center mb-4">Get In Touch</h2>
-    <p class="text-center text-muted mb-4">Feel free to reach out for collaborations or inquiries.</p>
-    <div class="text-center">
-      <a href="mailto:nijinxose@gmail.com" class="btn btn-primary me-2">
-        <i class="fas fa-envelope me-2"></i>Email Me
-      </a>
-      <a href="https://linkedin.com/in/nijinjose" target="_blank" class="btn btn-info me-2">
-        <i class="fab fa-linkedin me-2"></i>LinkedIn
-      </a>
-      <a href="https://github.com/nijinjose" target="_blank" class="btn btn-dark">
-        <i class="fab fa-github me-2"></i>GitHub
-      </a>
-    </div>
-  </div>
+<section class="contact-section shell" id="contact">
+  <p class="eyebrow">OPEN CHANNEL</p>
+  <h2>Have a difficult ML system to make real?</h2>
+  <p>I’m always interested in production AI, MLOps platforms, Responsible AI and thoughtful engineering collaborations.</p>
+  <a class="button button-primary" href="mailto:{{ site.email }}">Start a conversation <span aria-hidden="true">↗</span></a>
+  <small>{{ site.email }}</small>
 </section>

@@ -1,0 +1,21 @@
+---
+layout: page
+title: "Selected projects"
+eyebrow: "Work index"
+description: "Applied AI projects documented as systems: problem, decisions, implementation and what I learned."
+permalink: /projects/
+---
+
+<div class="index-grid">
+  {% assign sorted_projects = site.projects | sort: 'importance' %}
+  {% for project in sorted_projects %}
+    <article class="index-card">
+      <div class="index-card-meta"><span>0{{ forloop.index }}</span><time>{{ project.date | date: '%Y' }}</time></div>
+      <p class="eyebrow">{{ project.category }}</p>
+      <h2><a href="{{ project.url | relative_url }}">{{ project.title }}</a></h2>
+      <p>{{ project.description }}</p>
+      <div class="tag-list">{% for tag in project.tags %}<span>{{ tag }}</span>{% endfor %}</div>
+      <a class="card-link" href="{{ project.url | relative_url }}">Open case study <span aria-hidden="true">↗</span></a>
+    </article>
+  {% endfor %}
+</div>

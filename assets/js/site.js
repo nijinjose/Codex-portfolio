@@ -1,0 +1,233 @@
+(() => {
+  'use strict';
+
+  const root = document.documentElement;
+  const body = document.body;
+  const header = document.querySelector('[data-site-header]');
+  const nav = document.querySelector('[data-site-nav]');
+  const navToggle = document.querySelector('[data-nav-toggle]');
+  const themeToggle = document.querySelector('[data-theme-toggle]');
+  const themeColour = document.querySelector('meta[name="theme-color"]');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  const setTheme = (theme, persist = true) => {
+    root.dataset.theme = theme;
+    if (persist) {
+      try {
+        localStorage.setItem('nj-theme', theme);
+      } catch (_) {}
+    }
+
+    if (themeToggle) {
+      const nextTheme = theme === 'dark' ? 'light' : 'dark';
+      themeToggle.setAttribute('aria-label', `Switch to ${nextTheme} theme`);
+    }
+
+    if (themeColour) {
+      themeColour.setAttribute('content', theme === 'dark' ? '#080a09' : '#f2f3ed');
+    }
+  };
+
+  setTheme(root.dataset.theme || 'dark', false);
+
+  themeToggle?.addEventListener('click', () => {
+    setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark');
+  });
+
+  const colourPreference = window.matchMedia('(prefers-color-scheme: light)');
+  colourPreference.addEventListener?.('change', (event) => {
+    try {
+      if (localStorage.getItem('nj-theme')) return;
+    } catch (_) {}
+    setTheme(event.matches ? 'light' : 'dark', false);
+  });
+
+  const closeNavigation = () => {
+    if (!nav || !navToggle) return;
+    nav.classList.remove('is-open');
+    header?.classList.remove('is-open');
+    body.classList.remove('nav-open');
+    navToggle.setAttribute('aria-expanded', 'false');
+    navToggle.querySelector('.sr-only').textContent = 'Open navigation';
+  };
+
+  const openNavigation = () => {
+    if (!nav || !navToggle) return;
+    nav.classList.add('is-open');
+    header?.classList.add('is-open');
+    body.classList.add('nav-open');
+    navToggle.setAttribute('aria-expanded', 'true');
+    navToggle.querySelector('.sr-only').textContent = 'Close navigation';
+  };
+
+  navToggle?.addEventListener('click', () => {
+    const isOpen = navToggle.getAttribute('aria-expanded') === 'true';
+    isOpen ? closeNavigation() : openNavigation();
+  });
+
+  nav?.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', closeNavigation);
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') closeNavigation();
+  });
+
+  const updateHeader = () => {
+    header?.classList.toggle('is-scrolled', window.scrollY > 16);
+  };
+
+  updateHeader();
+  window.addEventListener('scroll', updateHeader, { passive: true });
+
+  const normalisePath = (value) => {
+    const path = new URL(value, window.location.href).pathname.replace(/index\.html$/, '');
+    return path.endsWith('/') ? path : `${path}/`;
+  };
+
+  nav?.querySelectorAll('a[href]').forEach((link) => {
+    const target = new URL(link.href, window.location.href);
+    const isSectionLink = Boolean(target.hash);
+    if (!isSectionLink && normalisePath(link.href) === normalisePath(window.location.href)) {
+      link.setAttribute('aria-current', 'page');
+    }
+  });
+
+  const revealItems = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window) || reducedMotion.matches) {
+    revealItems.forEach((item) => item.classList.add('is-visible'));
+  } else {
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+
+    revealItems.forEach((item, index) => {
+      item.style.transitionDelay = `${Math.min(index % 4, 3) * 55}ms`;
+      revealObserver.observe(item);
+    });
+  }
+
+  const article = document.querySelector('[data-article-body]');
+  const toc = document.querySelector('[data-toc]');
+  const headings = article
+    ? [...article.querySelectorAll('h2, h3')].filter((heading) => !heading.closest('.article-signoff'))
+    : [];
+
+  const slugify = (value) => value
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9\s-]/g, '')
+    .replace(/\s+/g, '-')
+    .replace(/-+/g, '-');
+
+  if (toc && headings.length) {
+    const usedIds = new Set();
+
+    headings.forEach((heading) => {
+      let id = heading.id || slugify(heading.textContent) || 'section';
+      let suffix = 2;
+      while (usedIds.has(id) || (document.getElementById(id) && document.getElementById(id) !== heading)) {
+        id = `${slugify(heading.textContent) || 'section'}-${suffix++}`;
+      }
+      heading.id = id;
+      usedIds.add(id);
+
+      const link = document.createElement('a');
+      link.href = `#${id}`;
+      link.textContent = heading.textContent;
+      link.dataset.level = heading.tagName.slice(1);
+      toc.appendChild(link);
+    });
+
+    const tocLinks = [...toc.querySelectorAll('a')];
+    const activateLink = (id) => {
+      tocLinks.forEach((link) => {
+        link.classList.toggle('is-active', link.hash === `#${id}`);
+      });
+    };
+
+    if ('IntersectionObserver' in window) {
+      const headingObserver = new IntersectionObserver((entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+        if (visible[0]) activateLink(visible[0].target.id);
+      }, { rootMargin: '-15% 0px -70% 0px', threshold: 0 });
+      headings.forEach((heading) => headingObserver.observe(heading));
+    }
+  } else {
+    document.querySelector('.article-aside')?.remove();
+  }
+
+  const progressBar = document.querySelector('[data-reading-progress]');
+  const updateReadingProgress = () => {
+    if (!progressBar || !article) return;
+    const articleTop = article.offsetTop;
+    const articleHeight = article.offsetHeight;
+    const available = Math.max(articleHeight - window.innerHeight, 1);
+    const progress = Math.min(Math.max((window.scrollY - articleTop) / available, 0), 1);
+    progressBar.style.width = `${progress * 100}%`;
+  };
+
+  if (progressBar && article) {
+    updateReadingProgress();
+    window.addEventListener('scroll', updateReadingProgress, { passive: true });
+    window.addEventListener('resize', updateReadingProgress);
+  }
+
+  const copyText = async (text) => {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(text);
+      return;
+    }
+
+    const field = document.createElement('textarea');
+    field.value = text;
+    field.setAttribute('readonly', '');
+    field.style.position = 'fixed';
+    field.style.opacity = '0';
+    body.appendChild(field);
+    field.select();
+    document.execCommand('copy');
+    field.remove();
+  };
+
+  document.querySelector('[data-copy-link]')?.addEventListener('click', async (event) => {
+    const button = event.currentTarget;
+    const label = button.textContent;
+    try {
+      await copyText(window.location.href);
+      button.textContent = 'Link copied';
+      setTimeout(() => { button.textContent = label; }, 1800);
+    } catch (_) {
+      button.textContent = 'Copy unavailable';
+      setTimeout(() => { button.textContent = label; }, 1800);
+    }
+  });
+
+  document.querySelectorAll('.prose pre').forEach((pre) => {
+    const code = pre.querySelector('code');
+    if (!code) return;
+
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'code-copy';
+    button.textContent = 'COPY';
+    button.setAttribute('aria-label', 'Copy code block');
+    button.addEventListener('click', async () => {
+      try {
+        await copyText(code.textContent);
+        button.textContent = 'COPIED';
+        setTimeout(() => { button.textContent = 'COPY'; }, 1600);
+      } catch (_) {
+        button.textContent = 'FAILED';
+        setTimeout(() => { button.textContent = 'COPY'; }, 1600);
+      }
+    });
+    pre.appendChild(button);
+  });
+})();

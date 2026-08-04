@@ -1,37 +1,60 @@
 ---
-layout: page
-title: Document OCR Processor
+title: "Document OCR Processor"
 date: 2024-04-01
-description: Getting LLMs to extract text from documents while preserving formatting
-img: # Optional: Path to a representative image
+description: "A batch document pipeline using Gemini 2.0 Flash to extract text while retaining useful structure such as tables, columns and headings."
 importance: 1
-category: personal
-github: nijinjose/document-ocr-processor
+category: "Document AI"
+github: "nijinjose/document-ocr-processor"
+status: "shipped"
+focus: "structure-aware extraction"
+icon: "ocr"
+tags:
+  - Python
+  - Gemini
+  - Batch processing
+  - CLI
 ---
 
-## The Problem
+## The problem
 
-If you've ever tried to extract text from images of documents, you know the pain. Traditional OCR tends to mess up formatting, tables get destroyed, and columns become a jumbled mess. I needed something that could extract text while keeping the content structured like the original.
+Traditional OCR is good at recognising characters but often poor at reconstructing a document. Tables collapse into disconnected cells, multi-column pages lose their reading order and headings become indistinguishable from body text.
 
-## My Solution
+For downstream search, review and language-model workflows, that structure is often as important as the words themselves.
 
-I built a Python tool that leverages Google's Gemini 2.0 Flash LLM to handle document image OCR tasks. Unlike traditional OCR, Gemini can actually "see" the document structure and format the extracted text accordingly.
+## The approach
 
-What makes this tool particularly useful is its batch processing capabilities - you can throw a folder of document images at it, and it will process them all while tracking progress. It's also reasonably smart about error handling, so if one image fails, it won't crash the entire batch job.
+I built a Python command-line tool that sends document images to Gemini 2.0 Flash with instructions to preserve the visible hierarchy. It supports individual files and folders, tracks progress during larger runs and isolates failures so one difficult page does not stop the full batch.
 
-## How It Works
+The output can be written per image or consolidated into one document, depending on the downstream workflow.
 
-1. Images are processed one by one or in batches
-2. Each image is sent to Google's Gemini 2.0 Flash API
-3. The LLM "sees" the document and extracts text with formatting
-4. Results can be saved as individual files or consolidated into one document
-5. Progress is tracked throughout for longer batch jobs
+## Processing loop
 
-## The Tech
+1. Discover supported images and create a deterministic processing order.
+2. Validate each file before making an external request.
+3. Ask the multimodal model for structured text rather than an unformatted transcript.
+4. Capture the result, request metadata and any failure state.
+5. Continue through the batch and produce an explicit completion summary.
 
-- Python for application and CLI implementation
-- Google Gemini API (Flash 2.0 LLM) for intelligent document "understanding"
-- Command-line interface for easy batch processing
-- Progress tracking and error handling for reliability
+## Why a multimodal model
 
-I found Gemini particularly good at preserving tables, columns, and document hierarchies - things that traditional OCR tools struggle with.
+The model can reason about the relationship between visual regions instead of treating recognition and layout as completely separate stages. In practice, this is helpful for preserving tables, columns and document hierarchy.
+
+The trade-off is equally important: a generative model can alter or infer text. That means high-stakes documents need validation, confidence checks and—where appropriate—a conventional OCR comparison rather than blind trust in a fluent output.
+
+## Reliability choices
+
+### Failure isolation
+
+Each image is processed independently. Errors are recorded with the relevant file, while the remaining batch continues.
+
+### Progress visibility
+
+Long-running document jobs need visible progress and a final accounting of successes and failures. Without this, a CLI can appear healthy while silently dropping pages.
+
+### Output flexibility
+
+Per-page files make review and retry straightforward; consolidated output is more convenient for downstream reading and analysis. Supporting both avoids coupling extraction to one consumer.
+
+## Next iteration
+
+The next production step would add schema-based validation, duplicate-page detection, cost and latency telemetry, and a review queue for low-confidence extractions. That turns the script into an observable document-processing system rather than a model wrapper.

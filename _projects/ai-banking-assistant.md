@@ -1,42 +1,55 @@
 ---
-layout: page
-title: AI Banking Assistant
+title: "AI Banking Assistant"
 date: 2024-03-15
-description: A private financial advisor powered by xAI's LLM  Grok
-img: # Optional: Path to a representative image
+description: "A local-first financial assistant that uses xAI’s Grok API while keeping the interaction intentionally simple and privacy-conscious."
 importance: 2
-category: personal
-github: nijinjose/ai-banking-assistant
-# website: # Optional: Link to a live demo if available
+category: "Applied AI"
+github: "nijinjose/ai-banking-assistant"
+status: "prototype"
+focus: "privacy-first LLM interface"
+icon: "banking"
+tags:
+  - Python
+  - Gradio
+  - Grok API
+  - Local-first
 ---
 
-## Why I Built This
+## The problem
 
-Financial questions can be deeply personal. Using public chatbots means sharing sensitive financial details with third parties - something many people aren't comfortable with. I wanted to create a solution that gives people access to AI-powered financial guidance while keeping their personal information private.
+Financial questions are personal. A useful assistant needs enough context to be specific, but that context can include spending habits, debt and future plans. I wanted to explore a narrower interaction model: a financial assistant that runs locally, does not retain a long conversation history and makes the boundary with the model provider clear.
 
-## What It Does
+This is not positioned as regulated financial advice. It is an interface experiment around useful financial education, privacy-aware product choices and focused language-model behaviour.
 
-I built a conversational AI assistant specifically for answering banking and financial questions. The interface is clean and simple - you type your question, and the assistant responds with helpful information about topics like:
+## What the system does
 
-- Investment strategies
-- Budgeting advice
-- Credit score improvement
-- Basic tax questions
-- Financial planning
+The application provides a conversational interface for questions about budgeting, investment concepts, credit scores, basic tax topics and financial planning. Gradio keeps the front end lightweight while the application layer handles prompt construction and communication with xAI’s Grok API.
 
-The key difference from general-purpose chatbots is that this assistant is specialized for financial topics and designed with privacy in mind - it doesn't store conversation history beyond the current session.
+The local-first approach reduces the amount of surrounding infrastructure and makes the data flow easier to inspect. The session is deliberately ephemeral rather than becoming another store of sensitive personal context.
 
-## Technical Implementation
+## Architecture
 
-I used Gradio to create a lightweight web interface that anyone can run locally. Under the hood, it connects to xAI's Grok model via their API, which provides surprisingly nuanced responses to financial questions.
+1. A user submits a financial question through the Gradio interface.
+2. The application validates and packages the message with the assistant’s financial-education scope.
+3. A REST request is sent to the model endpoint.
+4. The response is returned to the current session without building a persistent user profile.
 
-The application is deliberately designed as a local-first tool rather than a cloud service, reinforcing the privacy-focused approach.
+## Technical decisions
 
-## Technologies
+### Keep the surface area small
 
-- Python for the core application logic
-- Gradio for creating an interactive web interface
-- xAI's Grok LLM API for intelligent responses
-- REST API integration for communicating with the model
+The product is one focused workflow rather than a general chatbot. That makes the system easier to understand and creates a clearer contract for both the user and the model.
 
-What I enjoyed most about this project was finding the right balance between usability and privacy - making something powerful enough to be useful while respecting users' desire to keep financial matters confidential.
+### Treat privacy as an architecture decision
+
+“Local-first” does not mean the model call is private by magic—the API boundary still matters. The interface therefore avoids implying that it is an offline model and minimises what the application itself stores.
+
+### Make failure visible
+
+API failures, missing credentials and malformed responses should be explicit UI states. A financial interface should not quietly fabricate continuity when the upstream service fails.
+
+## What I learned
+
+The interesting work was not wiring a chat box to an API. It was defining the product boundary: what the assistant is for, what it should not claim, which data needs to persist and how the user understands the external model dependency.
+
+The next useful iteration would add structured evaluation for financial-topic relevance, refusal behaviour and source-backed explanations before expanding the feature set.

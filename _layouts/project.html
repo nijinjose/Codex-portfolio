@@ -1,0 +1,33 @@
+---
+layout: default
+---
+<section class="project-hero shell">
+  <a class="back-link" href="{{ '/projects/' | relative_url }}">← All projects</a>
+  <div class="project-hero-grid">
+    <div>
+      <p class="eyebrow">Case study / {{ page.category | default: 'selected work' }}</p>
+      <h1>{{ page.title }}</h1>
+      <p class="article-deck">{{ page.description }}</p>
+      <div class="tag-list" aria-label="Technologies">
+        {% for tag in page.tags %}<span>{{ tag }}</span>{% endfor %}
+      </div>
+      {% if page.github %}
+        <a class="button button-primary" href="https://github.com/{{ page.github }}">View repository <span aria-hidden="true">↗</span></a>
+      {% endif %}
+    </div>
+    <div class="project-terminal" aria-label="Project summary">
+      <div class="terminal-bar"><span></span><span></span><span></span><small>project.yaml</small></div>
+      <pre><code>status: {{ page.status | default: 'shipped' }}
+focus: {{ page.focus | default: 'applied AI' }}
+year: {{ page.date | date: '%Y' }}
+owner: nijinjose
+mode: learn-by-building</code></pre>
+    </div>
+  </div>
+</section>
+
+<section class="project-content shell">
+  <article class="article-body prose">
+    {{ content }}
+  </article>
+</section>

@@ -1,0 +1,12 @@
+---
+layout: default
+---
+<section class="page-hero shell">
+  <a class="back-link" href="{{ '/' | relative_url }}">← Home</a>
+  <p class="eyebrow">{{ page.eyebrow | default: 'Index' }}</p>
+  <h1>{{ page.title }}</h1>
+  {% if page.description %}<p class="page-lede">{{ page.description }}</p>{% endif %}
+</section>
+<section class="page-content shell prose">
+  {{ content }}
+</section>
