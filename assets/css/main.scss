@@ -418,7 +418,7 @@ h4 {
 .hero h1 {
   max-width: 780px;
   margin-bottom: 28px;
-  font-size: clamp(3.35rem, 6.7vw, 6.8rem);
+  font-size: clamp(3.35rem, 5.65vw, 5.5rem);
   letter-spacing: -0.072em;
   line-height: 0.91;
 }
@@ -479,7 +479,7 @@ h4 {
 .card-link {
   color: var(--text-soft);
   font-family: var(--mono);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 550;
   letter-spacing: 0.07em;
   text-transform: uppercase;
@@ -748,7 +748,7 @@ h4 {
 .proof-grid span {
   color: var(--muted);
   font-family: var(--mono);
-  font-size: 9px;
+  font-size: 10px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
@@ -787,7 +787,7 @@ h4 {
 .section-heading > p {
   margin-bottom: 2px;
   color: var(--muted);
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1.75;
 }
 
@@ -841,7 +841,7 @@ h4 {
   justify-content: space-between;
   color: var(--muted);
   font-family: var(--mono);
-  font-size: 9px;
+  font-size: 10px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
 }
@@ -879,7 +879,7 @@ h4 {
   margin-bottom: 13px;
   color: var(--muted);
   font-family: var(--mono);
-  font-size: 9px;
+  font-size: 10px;
   letter-spacing: 0.09em;
   text-transform: uppercase;
 }
@@ -906,7 +906,7 @@ h4 {
   max-width: 520px;
   margin-bottom: 28px;
   color: var(--muted);
-  font-size: 14px;
+  font-size: 15px;
 }
 
 .tag-list {
@@ -919,15 +919,15 @@ h4 {
 
 .tag-list span {
   display: inline-flex;
-  min-height: 29px;
-  padding: 0 10px;
+  min-height: 31px;
+  padding: 0 11px;
   align-items: center;
   border: 1px solid var(--line);
   border-radius: 999px;
   background: color-mix(in srgb, var(--surface-solid) 74%, transparent);
   color: var(--text-soft);
   font-family: var(--mono);
-  font-size: 8px;
+  font-size: 10px;
   letter-spacing: 0.05em;
   text-transform: uppercase;
 }
@@ -974,7 +974,7 @@ h4 {
   padding-top: 7px;
   color: var(--muted);
   font-family: var(--mono);
-  font-size: 9px;
+  font-size: 10px;
   letter-spacing: 0.09em;
 }
 
@@ -1015,7 +1015,7 @@ h4 {
   margin-bottom: 8px;
   color: var(--accent);
   font-family: var(--mono);
-  font-size: 9px;
+  font-size: 10px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
@@ -1028,7 +1028,7 @@ h4 {
 .timeline-copy > p:not(.role-company) {
   margin-bottom: 0;
   color: var(--text-soft);
-  font-size: 14px;
+  font-size: 15px;
 }
 
 .timeline-copy ul {
@@ -1043,7 +1043,7 @@ h4 {
   position: relative;
   padding: 0 0 16px 20px;
   color: var(--muted);
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .timeline-copy li::before {
@@ -1079,7 +1079,7 @@ h4 {
 .stack-group-head span {
   color: var(--accent);
   font-family: var(--mono);
-  font-size: 8px;
+  font-size: 10px;
 }
 
 .stack-group h3 {
@@ -1109,18 +1109,29 @@ h4 {
 
 .tech-logo:hover { border-color: var(--line-strong); background: var(--surface-strong); }
 
-.tech-logo img {
-  width: 22px;
-  height: 22px;
-  object-fit: contain;
+.tech-mark {
+  display: grid;
+  min-width: 30px;
+  height: 30px;
+  padding-inline: 5px;
+  place-items: center;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-family: var(--mono);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1;
 }
 
-[data-theme="light"] .tech-logo img { filter: invert(1); }
+.tech-mark-wide { min-width: 36px; }
 
-.tech-logo span {
+.tech-label {
   color: var(--text-soft);
   font-family: var(--mono);
-  font-size: 8px;
+  font-size: 10px;
   letter-spacing: 0.03em;
 }
 
@@ -1152,7 +1163,7 @@ h4 {
 .writing-row > span {
   color: var(--muted);
   font-family: var(--mono);
-  font-size: 9px;
+  font-size: 10px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
@@ -1168,7 +1179,7 @@ h4 {
 .writing-row p {
   margin-bottom: 0;
   color: var(--muted);
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .about-grid {
@@ -1207,17 +1218,17 @@ h4 {
 .principle-grid span {
   color: var(--accent);
   font-family: var(--mono);
-  font-size: 9px;
+  font-size: 10px;
 }
 
 .principle-grid strong {
   color: var(--text);
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .principle-grid p {
   margin-bottom: 0;
-  font-size: 12px;
+  font-size: 14px;
 }
 
 .research-section {
@@ -1243,7 +1254,7 @@ h4 {
 .research-grid span {
   color: var(--accent);
   font-family: var(--mono);
-  font-size: 8px;
+  font-size: 10px;
   letter-spacing: 0.09em;
 }
 
@@ -1256,7 +1267,7 @@ h4 {
 .research-grid p {
   margin-bottom: 0;
   color: var(--muted);
-  font-size: 12px;
+  font-size: 14px;
 }
 
 .contact-section {
@@ -1281,7 +1292,7 @@ h4 {
   margin-top: 17px;
   color: var(--muted);
   font-family: var(--mono);
-  font-size: 9px;
+  font-size: 10px;
 }
 
 .site-footer {
@@ -1300,7 +1311,7 @@ h4 {
   margin-bottom: 10px;
   color: var(--accent);
   font-family: var(--mono);
-  font-size: 9px;
+  font-size: 10px;
   letter-spacing: 0.12em;
 }
 
@@ -1326,7 +1337,7 @@ h4 {
   border-bottom: 1px solid var(--line);
   color: var(--text-soft);
   font-family: var(--mono);
-  font-size: 9px;
+  font-size: 10px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
@@ -1337,7 +1348,7 @@ h4 {
   margin: 35px 0 0;
   color: var(--muted);
   font-family: var(--mono);
-  font-size: 8px;
+  font-size: 9px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
@@ -1401,7 +1412,7 @@ h4 {
   gap: 6px;
   color: var(--muted);
   font-family: var(--mono);
-  font-size: 8px;
+  font-size: 10px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
@@ -1416,7 +1427,7 @@ h4 {
 .writing-index-item > p {
   margin-bottom: 0;
   color: var(--muted);
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .writing-index-item .tag-list {
@@ -1432,7 +1443,7 @@ h4 {
   margin-bottom: 24px;
   color: var(--muted);
   font-family: var(--mono);
-  font-size: 9px;
+  font-size: 10px;
   letter-spacing: 0.07em;
   text-transform: uppercase;
 }
@@ -1469,12 +1480,12 @@ h4 {
 .toc-card a {
   color: var(--muted);
   font-family: var(--mono);
-  font-size: 9px;
+  font-size: 10px;
   line-height: 1.5;
   transition: color 180ms ease, transform 180ms ease;
 }
 
-.toc-card a[data-level="3"] { padding-left: 12px; font-size: 8px; }
+.toc-card a[data-level="3"] { padding-left: 12px; font-size: 9px; }
 .toc-card a:hover,
 .toc-card a.is-active { color: var(--accent); transform: translateX(3px); }
 
@@ -1604,7 +1615,7 @@ h4 {
   background: rgba(255, 255, 255, 0.05);
   color: #9ca59c;
   font-family: var(--mono);
-  font-size: 8px;
+  font-size: 9px;
   letter-spacing: 0.06em;
   cursor: pointer;
 }
@@ -1633,7 +1644,7 @@ h4 {
   background: transparent;
   color: var(--accent);
   font-family: var(--mono);
-  font-size: 9px;
+  font-size: 10px;
   letter-spacing: 0.07em;
   text-transform: uppercase;
   cursor: pointer;
@@ -1886,7 +1897,7 @@ h4 {
 
   .article-signoff { padding: 28px; }
   .prose p,
-  .prose li { font-size: 15px; }
+  .prose li { font-size: 16px; }
 }
 
 @media (max-width: 520px) {
@@ -1914,7 +1925,7 @@ h4 {
   .signal-card { display: none; }
 
   .proof-grid strong { font-size: 1.35rem; }
-  .proof-grid span { font-size: 7px; }
+  .proof-grid span { font-size: 9px; }
 
   .project-card,
   .index-card { padding: 25px; }
