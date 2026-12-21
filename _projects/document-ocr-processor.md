@@ -5,6 +5,8 @@ description: "A batch document pipeline using Gemini 2.0 Flash to extract text w
 importance: 1
 category: "Document AI"
 github: "nijinjose/document-ocr-processor"
+# Set to true once the repository is public to show the "View repository" button.
+repo_public: false
 status: "shipped"
 focus: "structure-aware extraction"
 icon: "ocr"
