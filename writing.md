@@ -4,6 +4,7 @@ title: "Engineering notes"
 eyebrow: "Writing index"
 description: "Long-form notes on production ML, MLOps, cloud systems and building AI that organisations can trust."
 permalink: /writing/
+prose: false
 ---
 
 <div class="writing-index">

@@ -9,13 +9,13 @@ permalink: /
   <div class="hero-copy">
     <div class="availability"><span></span> London, UK · Building production AI systems</div>
     <p class="eyebrow">ML SYSTEMS / MLOPS / RESPONSIBLE AI</p>
-    <h1>I build machine learning systems that <em>survive production.</em></h1>
+    <h1>I build <span class="nowrap">machine learning</span> systems that <em>survive production.</em></h1>
     <p class="hero-lede">I’m Nijin Jose, a data scientist and MLOps engineer focused on the difficult part after a model works: making it scalable, observable, compliant and useful.</p>
     <div class="hero-actions">
-      <a class="button button-primary" href="#work">Explore selected work <span aria-hidden="true">↓</span></a>
-      <a class="button button-secondary" href="{{ '/writing/' | relative_url }}">Read engineering notes <span aria-hidden="true">↗</span></a>
+      <a class="button button-primary" href="#work">Explore selected work <span class="icon icon-arrow-down" aria-hidden="true"></span></a>
+      <a class="button button-secondary" href="{{ '/writing/' | relative_url }}">Read engineering notes <span class="icon icon-arrow-up-right" aria-hidden="true"></span></a>
     </div>
-    <div class="hero-links" aria-label="Profile links">
+    <div class="hero-links" role="group" aria-label="Profile links">
       <a href="https://github.com/{{ site.github_username }}">GitHub</a>
       <a href="https://linkedin.com/in/{{ site.linkedin_username }}">LinkedIn</a>
       <a href="{{ site.scholar_url }}">Google Scholar</a>
@@ -23,11 +23,11 @@ permalink: /
     </div>
   </div>
 
-  <div class="hero-visual" aria-label="A production machine-learning system from data to monitored decisions">
+  <div class="hero-visual" role="img" aria-label="A production machine-learning system from data to monitored decisions">
     <div class="system-frame">
       <div class="system-frame-head">
         <span><i></i>PRODUCTION LOOP</span>
-        <small>LIVE / 04</small>
+        <small>4 STAGES</small>
       </div>
       <div class="system-map" aria-hidden="true">
         <div class="map-rail rail-one"></div>
@@ -39,12 +39,12 @@ permalink: /
         <div class="map-core"><span>ML</span><i></i><i></i><i></i></div>
       </div>
       <div class="system-readout">
-        <div><span>LATENCY</span><strong>42 ms</strong></div>
-        <div><span>DRIFT</span><strong>NOMINAL</strong></div>
-        <div><span>RELEASE</span><strong>CONTROLLED</strong></div>
+        <div><span>LATENCY</span><strong>TRACKED</strong></div>
+        <div><span>DRIFT</span><strong>MONITORED</strong></div>
+        <div><span>RELEASE</span><strong>GATED</strong></div>
       </div>
     </div>
-    <div class="signal-card signal-top"><span>SYSTEM</span><strong>ONLINE</strong></div>
+    <div class="signal-card signal-top"><span>ROLLBACK</span><strong>READY</strong></div>
     <div class="signal-card signal-bottom"><span>FEEDBACK</span><strong>CLOSED</strong></div>
   </div>
 </section>
@@ -73,10 +73,10 @@ permalink: /
       <article class="project-card reveal">
         <div class="project-card-top">
           <span class="project-number">0{{ forloop.index }}</span>
-          <span class="project-state"><i></i>{{ project.status | default: 'shipped' }}</span>
+          <span class="project-state" data-state="{{ project.status | default: 'shipped' }}"><i></i>{{ project.status | default: 'shipped' }}</span>
         </div>
         <div class="project-icon" aria-hidden="true">
-          {% if project.icon == 'banking' %}£{% else %}TXT{% endif %}
+          <span class="icon icon-{{ project.icon | default: 'system' }}"></span>
         </div>
         <p class="project-type">{{ project.category | default: 'Applied AI' }} · {{ project.date | date: '%Y' }}</p>
         <h3><a href="{{ project.url | relative_url }}">{{ project.title }}</a></h3>
@@ -84,12 +84,12 @@ permalink: /
         <div class="tag-list">
           {% for tag in project.tags limit: 4 %}<span>{{ tag }}</span>{% endfor %}
         </div>
-        <a class="card-link" href="{{ project.url | relative_url }}">Read case study <span aria-hidden="true">↗</span></a>
+        <span class="card-link" aria-hidden="true">Read case study <span class="icon icon-arrow-up-right" aria-hidden="true"></span></span>
       </article>
     {% endfor %}
   </div>
 
-  <div class="section-action"><a class="text-link" href="{{ '/projects/' | relative_url }}">View all project details <span aria-hidden="true">→</span></a></div>
+  <div class="section-action"><a class="text-link" href="{{ '/projects/' | relative_url }}">View all project details <span class="icon icon-arrow-right" aria-hidden="true"></span></a></div>
 </section>
 
 <section class="section section-lined" id="experience">
@@ -174,30 +174,30 @@ permalink: /
     <article class="stack-group reveal">
       <div class="stack-group-head"><span>01</span><h3>Model</h3></div>
       <div class="logo-grid">
-        <div class="tech-logo"><img src="https://cdn.simpleicons.org/python/dfe7ef" width="22" height="22" loading="lazy" decoding="async" alt="Python logo"><span>Python</span></div>
-        <div class="tech-logo"><img src="https://cdn.simpleicons.org/pytorch/dfe7ef" width="22" height="22" loading="lazy" decoding="async" alt="PyTorch logo"><span>PyTorch</span></div>
-        <div class="tech-logo"><img src="https://cdn.simpleicons.org/scikitlearn/dfe7ef" width="22" height="22" loading="lazy" decoding="async" alt="scikit-learn logo"><span>scikit-learn</span></div>
-        <div class="tech-logo"><img src="https://cdn.simpleicons.org/xgboost/dfe7ef" width="22" height="22" loading="lazy" decoding="async" alt="XGBoost logo"><span>XGBoost</span></div>
+        <div class="tech-logo"><img src="{{ '/assets/img/tech/python.svg' | relative_url }}" width="24" height="24" loading="lazy" decoding="async" alt=""><span>Python</span></div>
+        <div class="tech-logo"><img src="{{ '/assets/img/tech/pytorch.svg' | relative_url }}" width="24" height="24" loading="lazy" decoding="async" alt=""><span>PyTorch</span></div>
+        <div class="tech-logo"><img src="{{ '/assets/img/tech/scikitlearn.svg' | relative_url }}" width="24" height="24" loading="lazy" decoding="async" alt=""><span>scikit-learn</span></div>
+        <div class="tech-logo"><span class="tech-mark" aria-hidden="true">XGB</span><span>XGBoost</span></div>
       </div>
     </article>
 
     <article class="stack-group reveal">
       <div class="stack-group-head"><span>02</span><h3>Ship</h3></div>
       <div class="logo-grid">
-        <div class="tech-logo"><img src="https://cdn.simpleicons.org/docker/dfe7ef" width="22" height="22" loading="lazy" decoding="async" alt="Docker logo"><span>Docker</span></div>
-        <div class="tech-logo"><img src="https://cdn.simpleicons.org/kubernetes/dfe7ef" width="22" height="22" loading="lazy" decoding="async" alt="Kubernetes logo"><span>Kubernetes</span></div>
-        <div class="tech-logo"><img src="https://cdn.simpleicons.org/githubactions/dfe7ef" width="22" height="22" loading="lazy" decoding="async" alt="GitHub Actions logo"><span>CI / CD</span></div>
-        <div class="tech-logo"><img src="https://cdn.simpleicons.org/mlflow/dfe7ef" width="22" height="22" loading="lazy" decoding="async" alt="MLflow logo"><span>MLflow</span></div>
+        <div class="tech-logo"><img src="{{ '/assets/img/tech/docker.svg' | relative_url }}" width="24" height="24" loading="lazy" decoding="async" alt=""><span>Docker</span></div>
+        <div class="tech-logo"><img src="{{ '/assets/img/tech/kubernetes.svg' | relative_url }}" width="24" height="24" loading="lazy" decoding="async" alt=""><span>Kubernetes</span></div>
+        <div class="tech-logo"><img src="{{ '/assets/img/tech/githubactions.svg' | relative_url }}" width="24" height="24" loading="lazy" decoding="async" alt=""><span>CI / CD</span></div>
+        <div class="tech-logo"><img src="{{ '/assets/img/tech/mlflow.svg' | relative_url }}" width="24" height="24" loading="lazy" decoding="async" alt=""><span>MLflow</span></div>
       </div>
     </article>
 
     <article class="stack-group reveal">
       <div class="stack-group-head"><span>03</span><h3>Operate</h3></div>
       <div class="logo-grid">
-        <div class="tech-logo"><img src="https://cdn.simpleicons.org/microsoftazure/dfe7ef" width="22" height="22" loading="lazy" decoding="async" alt="Microsoft Azure logo"><span>Azure</span></div>
-        <div class="tech-logo"><img src="https://cdn.simpleicons.org/amazonwebservices/dfe7ef" width="22" height="22" loading="lazy" decoding="async" alt="Amazon Web Services logo"><span>AWS</span></div>
-        <div class="tech-logo"><img src="https://cdn.simpleicons.org/databricks/dfe7ef" width="22" height="22" loading="lazy" decoding="async" alt="Databricks logo"><span>Databricks</span></div>
-        <div class="tech-logo"><img src="https://cdn.simpleicons.org/grafana/dfe7ef" width="22" height="22" loading="lazy" decoding="async" alt="Grafana logo"><span>Observe</span></div>
+        <div class="tech-logo"><img src="{{ '/assets/img/tech/microsoftazure.svg' | relative_url }}" width="24" height="24" loading="lazy" decoding="async" alt=""><span>Azure</span></div>
+        <div class="tech-logo"><img src="{{ '/assets/img/tech/amazonwebservices.svg' | relative_url }}" width="24" height="24" loading="lazy" decoding="async" alt=""><span>AWS</span></div>
+        <div class="tech-logo"><img src="{{ '/assets/img/tech/databricks.svg' | relative_url }}" width="24" height="24" loading="lazy" decoding="async" alt=""><span>Databricks</span></div>
+        <div class="tech-logo"><img src="{{ '/assets/img/tech/grafana.svg' | relative_url }}" width="24" height="24" loading="lazy" decoding="async" alt=""><span>Observe</span></div>
       </div>
     </article>
   </div>
@@ -218,11 +218,11 @@ permalink: /
         <a class="writing-row reveal" href="{{ post.url | relative_url }}">
           <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%d.%m.%Y' }}</time>
           <div><h3>{{ post.title }}</h3><p>{{ post.description }}</p></div>
-          <span>{{ post.content | number_of_words | divided_by: 200 | plus: 1 }} min <b aria-hidden="true">↗</b></span>
+          <span>{{ post.content | number_of_words | divided_by: 200 | plus: 1 }} min <span class="icon icon-arrow-up-right" aria-hidden="true"></span></span>
         </a>
       {% endfor %}
     </div>
-    <div class="section-action"><a class="text-link" href="{{ '/writing/' | relative_url }}">Browse all notes <span aria-hidden="true">→</span></a></div>
+    <div class="section-action"><a class="text-link" href="{{ '/writing/' | relative_url }}">Browse all notes <span class="icon icon-arrow-right" aria-hidden="true"></span></a></div>
   </div>
 </section>
 
@@ -230,7 +230,7 @@ permalink: /
   <div class="about-grid">
     <div>
       <p class="eyebrow">05 / About</p>
-      <h2>From mechanical systems to machine-learning systems.</h2>
+      <h2>From mechanical systems to <span class="nowrap">machine-learning</span> systems.</h2>
     </div>
     <div class="about-copy">
       <p class="about-lede">My engineering background taught me to care about tolerances, failure modes and what happens outside the lab. I bring the same instinct to ML.</p>
@@ -261,6 +261,6 @@ permalink: /
   <p class="eyebrow">OPEN CHANNEL</p>
   <h2>Have a difficult ML system to make real?</h2>
   <p>I’m always interested in production AI, MLOps platforms, Responsible AI and thoughtful engineering collaborations.</p>
-  <a class="button button-primary" href="mailto:{{ site.email }}">Start a conversation <span aria-hidden="true">↗</span></a>
+  <a class="button button-primary" href="mailto:{{ site.email }}">Start a conversation <span class="icon icon-arrow-up-right" aria-hidden="true"></span></a>
   <small>{{ site.email }}</small>
 </section>

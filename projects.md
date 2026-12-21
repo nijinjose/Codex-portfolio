@@ -4,6 +4,7 @@ title: "Selected projects"
 eyebrow: "Work index"
 description: "Applied AI projects documented as systems: problem, decisions, implementation and what I learned."
 permalink: /projects/
+prose: false
 ---
 
 <div class="index-grid">
@@ -15,7 +16,7 @@ permalink: /projects/
       <h2><a href="{{ project.url | relative_url }}">{{ project.title }}</a></h2>
       <p>{{ project.description }}</p>
       <div class="tag-list">{% for tag in project.tags %}<span>{{ tag }}</span>{% endfor %}</div>
-      <a class="card-link" href="{{ project.url | relative_url }}">Open case study <span aria-hidden="true">↗</span></a>
+      <span class="card-link" aria-hidden="true">Open case study <span class="icon icon-arrow-up-right" aria-hidden="true"></span></span>
     </article>
   {% endfor %}
 </div>
