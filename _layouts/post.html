@@ -4,7 +4,7 @@ layout: default
 <div class="reading-progress" aria-hidden="true"><span data-reading-progress></span></div>
 
 <section class="article-hero shell">
-  <a class="back-link" href="{{ '/writing/' | relative_url }}">← All writing</a>
+  <a class="back-link" href="{{ '/writing/' | relative_url }}"><span class="icon icon-arrow-left" aria-hidden="true"></span> All writing</a>
   <div class="article-meta-row">
     <span class="content-type">Engineering note</span>
     <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%d %b %Y' | upcase }}</time>
@@ -13,7 +13,7 @@ layout: default
   <h1>{{ page.title }}</h1>
   {% if page.description %}<p class="article-deck">{{ page.description }}</p>{% endif %}
   {% if page.tags %}
-    <div class="tag-list" aria-label="Topics">
+    <div class="tag-list" role="group" aria-label="Topics">
       {% for tag in page.tags %}<span>#{{ tag }}</span>{% endfor %}
     </div>
   {% endif %}
@@ -31,7 +31,7 @@ layout: default
   <aside class="article-aside" aria-label="Table of contents">
     <div class="toc-card">
       <p class="eyebrow">On this page</p>
-      <nav data-toc></nav>
+      <nav aria-label="On this page" data-toc></nav>
     </div>
   </aside>
 </div>

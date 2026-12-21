@@ -42,8 +42,12 @@
     setTheme(event.matches ? 'light' : 'dark', false);
   });
 
+  const pageRegions = document.querySelectorAll('.site-main, .site-footer');
+  const setPageInert = (inert) => pageRegions.forEach((region) => { region.inert = inert; });
+
   const closeNavigation = () => {
     if (!nav || !navToggle) return;
+    setPageInert(false);
     nav.classList.remove('is-open');
     header?.classList.remove('is-open');
     body.classList.remove('nav-open');
@@ -53,6 +57,7 @@
 
   const openNavigation = () => {
     if (!nav || !navToggle) return;
+    setPageInert(true);
     nav.classList.add('is-open');
     header?.classList.add('is-open');
     body.classList.add('nav-open');
@@ -70,7 +75,13 @@
   });
 
   document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape') closeNavigation();
+    if (event.key !== 'Escape' || !nav?.classList.contains('is-open')) return;
+    closeNavigation();
+    navToggle?.focus();
+  });
+
+  window.matchMedia('(min-width: 781px)').addEventListener?.('change', (event) => {
+    if (event.matches) closeNavigation();
   });
 
   const updateHeader = () => {
@@ -92,6 +103,21 @@
       link.setAttribute('aria-current', 'page');
     }
   });
+
+  const sectionLinks = [...(nav?.querySelectorAll('a[href*="#"]') ?? [])]
+    .map((link) => ({ link, section: document.getElementById(new URL(link.href).hash.slice(1)) }))
+    .filter(({ section }) => section);
+
+  if (sectionLinks.length && 'IntersectionObserver' in window) {
+    const sectionObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        const match = sectionLinks.find(({ section }) => section === entry.target);
+        if (entry.isIntersecting) match.link.setAttribute('aria-current', 'true');
+        else match.link.removeAttribute('aria-current');
+      });
+    }, { rootMargin: '-45% 0px -55% 0px' });
+    sectionLinks.forEach(({ section }) => sectionObserver.observe(section));
+  }
 
   const revealItems = document.querySelectorAll('.reveal');
   if (!('IntersectionObserver' in window) || reducedMotion.matches) {

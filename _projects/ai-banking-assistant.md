@@ -5,6 +5,8 @@ description: "A local-first financial assistant that uses xAI’s Grok API while
 importance: 2
 category: "Applied AI"
 github: "nijinjose/ai-banking-assistant"
+# Set to true once the repository is public to show the "View repository" button.
+repo_public: false
 status: "prototype"
 focus: "privacy-first LLM interface"
 icon: "banking"
