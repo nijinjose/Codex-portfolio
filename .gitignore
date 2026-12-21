@@ -1,2 +1,9 @@
 # macOS
 .DS_Store
+
+# Local builds
+_site/
+.jekyll-cache/
+.sass-cache/
+.bundle/
+vendor/
