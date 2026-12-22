@@ -277,8 +277,16 @@
   stroke-width: 1.5;
 }
 
+/* Background orbits, for depth. The satellites follow .orbit-path. */
+.orbit-rail {
+  fill: none;
+  stroke: var(--line-strong);
+  stroke-dasharray: 3 3;
+}
+
 .orbit-halo { fill: var(--accent-soft); }
 .orbit-core { fill: var(--bg); stroke: var(--accent); }
+.orbit-core-dots { fill: var(--cyan); stroke: var(--cyan); stroke-opacity: 0.28; stroke-width: 5; }
 .system-map .orbit-core-label { fill: var(--accent); font-size: 17px; }
 
 .sat-craft {
