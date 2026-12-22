@@ -15,7 +15,7 @@ prose: false
       <p class="eyebrow">{{ project.category }}</p>
       <h2><a href="{{ project.url | relative_url }}">{{ project.title }}</a></h2>
       <p>{{ project.description }}</p>
-      <div class="tag-list">{% for tag in project.tags %}<span>{{ tag }}</span>{% endfor %}</div>
+      <div class="tag-list">{% for tag in project.tags %}{% include tag.html %}{% endfor %}</div>
       <span class="card-link" aria-hidden="true">Open case study <span class="icon icon-arrow-up-right" aria-hidden="true"></span></span>
     </article>
   {% endfor %}
