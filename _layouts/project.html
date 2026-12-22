@@ -9,7 +9,7 @@ layout: default
       <h1>{{ page.title }}</h1>
       <p class="article-deck">{{ page.description }}</p>
       <div class="tag-list" role="group" aria-label="Technologies">
-        {% for tag in page.tags %}<span>{{ tag }}</span>{% endfor %}
+        {% for tag in page.tags %}{% include tag.html %}{% endfor %}
       </div>
       {% if page.github and page.repo_public != false %}
         <a class="button button-primary" href="https://github.com/{{ page.github }}">View repository <span class="icon icon-arrow-up-right" aria-hidden="true"></span></a>
