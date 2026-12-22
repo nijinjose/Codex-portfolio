@@ -1,0 +1,6 @@
+# Logos shown next to project tags. Use the tag in lower case with dashes.
+# Tags without an entry are shown as plain text. Logos live in assets/img/tech.
+python: python.svg
+gemini: gemini.svg
+gradio: gradio.svg
+grok-api: grok-mono.svg

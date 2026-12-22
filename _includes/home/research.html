@@ -1,0 +1,12 @@
+<section class="section research-section">
+  <div class="shell">
+    <div class="section-heading compact-heading">
+      <div><p class="eyebrow">06 / Research & speaking</p><h2>Earlier signals.</h2></div>
+    </div>
+    <div class="research-grid">
+      {% for item in site.data.research %}
+      <article><span>{{ item.label }}</span><h3>{{ item.title }}</h3><p>{{ item.detail }}</p></article>
+      {% endfor %}
+    </div>
+  </div>
+</section>

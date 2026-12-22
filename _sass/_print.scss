@@ -1,0 +1,35 @@
+@media print {
+  :root[data-theme] {
+    --bg: #ffffff;
+    --bg-elevated: #ffffff;
+    --surface: #ffffff;
+    --surface-solid: #ffffff;
+    --text: #111111;
+    --text-soft: #333333;
+    --muted: #555555;
+    --line: #dddddd;
+    --line-strong: #bbbbbb;
+    --accent: #355409;
+    --accent-soft: transparent;
+  }
+
+  .logo-on-dark { display: none; }
+  .logo-on-light { display: block; }
+  .tag-list img[src*="-mono"] { filter: none; }
+
+  .js .reveal { opacity: 1; transform: none; }
+
+  .skip-link,
+  .site-header,
+  .site-footer,
+  .reading-progress,
+  .article-aside,
+  .hero-visual,
+  .contact-section { display: none !important; }
+  body { background: #fff; color: #111; }
+  .site-main { padding-top: 0; }
+  .article-hero,
+  .project-hero,
+  .page-hero { padding-top: 20px; }
+  .article-shell { display: block; }
+}
