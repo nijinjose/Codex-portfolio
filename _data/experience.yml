@@ -1,0 +1,51 @@
+# Jobs shown in the Experience section, newest first.
+# location and highlights are optional. Logos live in assets/img/companies.
+
+- company: "Markerstudy Group"
+  location: "London"
+  role: "Senior Data Science & MLOps Analyst"
+  dates: "2023 — NOW"
+  summary: "Leading risk-prediction and platform work across modelling, validation and full-stack MLOps."
+  highlights:
+    - "Re-engineered a gradient-boost risk model, unlocking £120K in annual revenue impact and improved pricing accuracy."
+    - "Built a hardened Azure DevOps delivery path with load testing and licence scanning around AKS deployments."
+    - "Authored the team’s MLOps maturity assessment and now lead a cloud-native Azure platform redesign."
+  logo: markerstudy-group.svg
+  logo_on_dark: markerstudy-group-on-dark.svg
+  logo_width: 135
+  logo_height: 30
+
+- company: "Capgemini Invent"
+  role: "Associate Consultant — Data Science & MLOps"
+  dates: "2022 — 2023"
+  summary: "Delivered ML systems in enterprise environments where maintainability, adoption and governance mattered as much as model quality."
+  highlights:
+    - "Developed a Michelin inspection module that halved manual review time."
+    - "Introduced Evidently-based drift monitoring and co-authored an enterprise build-versus-buy MLOps playbook."
+    - "Contributed to tooling that measures the carbon footprint of ML pipelines."
+  logo: capgemini-invent.svg
+  logo_on_dark: capgemini-invent-on-dark.svg
+  logo_width: 136
+  logo_height: 21
+
+- company: "ITTStar Consulting"
+  role: "Associate Data Scientist"
+  dates: "2021 — 2022"
+  summary: "Worked across healthcare data, computer vision and business intelligence on AWS."
+  highlights:
+    - "Built HealthLake-based predictive models for insurance cost estimation."
+    - "Delivered a Rekognition vision workflow with 82% detection accuracy."
+    - "Raised analytics engagement by 40% through QuickSight and Glue dashboards."
+  logo: ittstar.png
+  logo_on_dark: ittstar-on-dark.png
+  logo_width: 68
+  logo_height: 45
+
+- company: "Ethna Attributes"
+  role: "Engineering Intern"
+  dates: "2019 — 2020"
+  summary: "Developed machine-learning approaches for predictive maintenance and tool-wear analysis, leading to published conference research."
+  logo: ethna-attributes.png
+  logo_on_dark: ethna-attributes-on-dark.png
+  logo_width: 92
+  logo_height: 38
