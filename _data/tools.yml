@@ -73,6 +73,9 @@
         - name: Grafana
           url: https://grafana.com/docs/
           logo: grafana.svg
+        - name: Evidently
+          url: https://docs.evidentlyai.com/
+          logo: evidently.svg
     - purpose: "Cloud"
       tools:
         - name: Azure
