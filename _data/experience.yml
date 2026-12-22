@@ -1,15 +1,30 @@
 # Jobs shown in the Experience section, newest first.
 # location and highlights are optional. Logos live in assets/img/companies.
 
-- company: "Markerstudy Group"
+- company: "Hastings Direct"
   location: "London"
+  role: "Senior MLOps Engineer"
+  dates: "2026 — NOW"
+  summary: "Making the path from a trained pricing model to a live decision short, safe and repeatable."
+  highlights:
+    - "Architecting end-to-end MLOps pipelines for real-time insurance pricing models."
+    - "Defining release validation standards and deployment workflows across Data Science, Pricing and ML Platform teams."
+    - "Building automated validation, monitoring and governance into the route to production."
+  logo: hastings-direct.png
+  logo_on_dark: hastings-direct.png
+  logo_width: 109
+  logo_height: 46
+
+- company: "Markerstudy Group"
   role: "Senior Data Science & MLOps Analyst"
-  dates: "2023 — NOW"
-  summary: "Leading risk-prediction and platform work across modelling, validation and full-stack MLOps."
+  dates: "2023 — 2026"
+  summary: "Led risk-prediction and platform work across modelling, validation and full-stack MLOps."
   highlights:
     - "Re-engineered a gradient-boost risk model, unlocking £120K in annual revenue impact and improved pricing accuracy."
     - "Built a hardened Azure DevOps delivery path with load testing and licence scanning around AKS deployments."
-    - "Authored the team’s MLOps maturity assessment and now lead a cloud-native Azure platform redesign."
+    - "Authored the team’s MLOps maturity assessment and led a cloud-native Azure platform redesign."
+    - "Set up the team’s first MLOps governance in an FCA-regulated environment: model cards, dataset versioning, testing standards and audit-ready documentation."
+    - "Identified skew between training and live data, and helped build the checks that catch it early."
   logo: markerstudy-group.svg
   logo_on_dark: markerstudy-group-on-dark.svg
   logo_width: 135
@@ -20,7 +35,7 @@
   dates: "2022 — 2023"
   summary: "Delivered ML systems in enterprise environments where maintainability, adoption and governance mattered as much as model quality."
   highlights:
-    - "Developed a Michelin inspection module that halved manual review time."
+    - "Developed an inspection module that halved manual review time for one of Europe’s largest tyre manufacturers."
     - "Introduced Evidently-based drift monitoring and co-authored an enterprise build-versus-buy MLOps playbook."
     - "Contributed to tooling that measures the carbon footprint of ML pipelines."
   logo: capgemini-invent.svg
