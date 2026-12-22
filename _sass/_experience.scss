@@ -1,0 +1,92 @@
+.timeline {
+  border-top: 1px solid var(--line-strong);
+}
+
+.timeline-item {
+  display: grid;
+  padding-block: 38px;
+  border-bottom: 1px solid var(--line);
+  grid-template-columns: 104px 136px minmax(0, 1fr);
+  gap: 30px;
+}
+
+.timeline-date {
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.03em;
+}
+
+/* Company logos have transparent backgrounds, with a light-lettered file for the dark theme. */
+.timeline-logo {
+  display: flex;
+  min-height: 46px;
+  align-items: center;
+  align-self: start;
+}
+
+.timeline-logo img {
+  height: auto;
+  max-width: 100%;
+}
+
+.timeline-copy {
+  display: grid;
+  grid-template-columns: minmax(0, 0.72fr) minmax(320px, 1fr);
+  gap: 0 60px;
+  grid-template-rows: auto auto 1fr;
+}
+
+.timeline-copy > * { grid-column: 1; }
+
+.role-company {
+  margin-bottom: 8px;
+  color: var(--accent);
+  font-family: var(--mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.timeline-copy h3 {
+  margin-bottom: 14px;
+  font-size: clamp(1.35rem, 2vw, 1.7rem);
+  line-height: 1.15;
+}
+
+.timeline-copy > p:not(.role-company) {
+  margin-bottom: 0;
+  color: var(--text-soft);
+  font-size: var(--text-body);
+}
+
+.timeline-copy ul {
+  grid-row: 1 / span 3;
+  grid-column: 2;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.timeline-copy li {
+  position: relative;
+  padding: 0 0 12px 20px;
+  color: var(--muted);
+  font-size: var(--text-body);
+}
+
+.timeline-copy li::before {
+  position: absolute;
+  top: 12px;
+  left: 0;
+  width: 6px;
+  height: 1px;
+  background: var(--accent);
+  content: "";
+}
+
+/* Roles without a bullet list use the second column for their summary. */
+.timeline-copy:not(:has(ul)) > p:not(.role-company) {
+  grid-row: 1 / span 3;
+  grid-column: 2;
+}

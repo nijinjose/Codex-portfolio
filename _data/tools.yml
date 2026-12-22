@@ -1,0 +1,84 @@
+# Tools shown in the Working stack section, grouped by the job they do.
+# logo_on_dark is only for logos with dark lettering. wordmark is only for logos
+# that already spell out the name. Logos live in assets/img/tech.
+
+- group: Model
+  uses:
+    - purpose: "Language"
+      tools:
+        - name: Python
+          url: https://docs.python.org/3/
+          logo: python.svg
+    - purpose: "Deep learning"
+      tools:
+        - name: PyTorch
+          url: https://docs.pytorch.org/docs/stable/index.html
+          logo: pytorch.svg
+    - purpose: "Classical ML"
+      tools:
+        - name: scikit-learn
+          url: https://scikit-learn.org/stable/
+          logo: scikitlearn.svg
+          logo_on_dark: scikitlearn-on-dark.svg
+    - purpose: "Tree-based ML"
+      tools:
+        - name: XGBoost
+          url: https://xgboost.readthedocs.io/en/stable/
+          logo: xgboost.png
+          wordmark: true
+        - name: LightGBM
+          url: https://lightgbm.readthedocs.io/en/stable/
+          logo: lightgbm.svg
+
+- group: Ship
+  uses:
+    - purpose: "Containers"
+      tools:
+        - name: Docker
+          url: https://docs.docker.com/
+          logo: docker.svg
+    - purpose: "Orchestration"
+      tools:
+        - name: Kubernetes
+          url: https://kubernetes.io/docs/home/
+          logo: kubernetes.svg
+    - purpose: "Model tracking"
+      tools:
+        - name: MLflow
+          url: https://mlflow.org/docs/latest/
+          logo: mlflow.svg
+    - purpose: "CI / CD"
+      tools:
+        - name: Azure DevOps
+          url: https://learn.microsoft.com/en-us/azure/devops/
+          logo: azuredevops.svg
+        - name: GitHub Actions
+          url: https://docs.github.com/en/actions
+          logo: githubactions.svg
+
+- group: Operate
+  uses:
+    - purpose: "Lakehouse"
+      tools:
+        - name: Databricks
+          url: https://docs.databricks.com/
+          logo: databricks.svg
+    - purpose: "Data warehouse"
+      tools:
+        - name: Snowflake
+          url: https://docs.snowflake.com/
+          logo: snowflake.svg
+    - purpose: "Monitoring"
+      tools:
+        - name: Grafana
+          url: https://grafana.com/docs/
+          logo: grafana.svg
+    - purpose: "Cloud"
+      tools:
+        - name: Azure
+          url: https://learn.microsoft.com/en-us/azure/
+          logo: microsoftazure.svg
+        - name: AWS
+          url: https://docs.aws.amazon.com/
+          logo: amazonwebservices.svg
+          logo_on_dark: amazonwebservices-on-dark.svg

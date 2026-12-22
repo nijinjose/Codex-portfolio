@@ -1,0 +1,27 @@
+<section class="section shell" id="stack">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">03 / Working stack</p>
+      <h2>Tools are choices, not identity.</h2>
+    </div>
+    <p>A deliberately small set, chosen for the job each one does. Every tool links to its official docs.</p>
+  </div>
+
+  <div class="stack-grid">
+    {% for group in site.data.tools %}
+    <article class="stack-group reveal">
+      <div class="stack-group-head"><span>0{{ forloop.index }}</span><h3>{{ group.group }}</h3></div>
+      <div class="logo-grid">
+        {% for use in group.uses %}
+        <div class="tech-logo">
+          <p class="tech-kind">{{ use.purpose }}</p>
+          {% for tool in use.tools %}
+          {% include tool.html tool=tool %}
+          {% endfor %}
+        </div>
+        {% endfor %}
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</section>
