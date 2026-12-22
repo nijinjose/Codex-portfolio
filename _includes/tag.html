@@ -1,0 +1,1 @@
+{% assign logo_key = tag | slugify %}{% assign logo = site.tag_logos[logo_key] %}<span>{% if logo %}<img src="{{ '/assets/img/tech/' | append: logo | relative_url }}" width="15" height="15" loading="lazy" decoding="async" alt="">{% endif %}{{ tag }}</span>
