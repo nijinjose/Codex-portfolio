@@ -7,7 +7,7 @@ permalink: /
 
 <section class="hero shell">
   <div class="hero-copy">
-    <div class="availability"><span></span> London, UK · Building production AI systems</div>
+    <div class="availability"><span></span> Building production AI systems</div>
     <p class="eyebrow">ML SYSTEMS / MLOPS / RESPONSIBLE AI</p>
     <h1>I build <span class="nowrap">machine learning</span> systems that <em>survive production.</em></h1>
     <p class="hero-lede">I’m Nijin Jose, a data scientist and MLOps engineer focused on the difficult part after a model works: making it scalable, observable, compliant and useful.</p>
@@ -82,7 +82,7 @@ permalink: /
         <h3><a href="{{ project.url | relative_url }}">{{ project.title }}</a></h3>
         <p>{{ project.description }}</p>
         <div class="tag-list">
-          {% for tag in project.tags limit: 4 %}<span>{{ tag }}</span>{% endfor %}
+          {% for tag in project.tags limit: 4 %}{% include tag.html %}{% endfor %}
         </div>
         <span class="card-link" aria-hidden="true">Read case study <span class="icon icon-arrow-up-right" aria-hidden="true"></span></span>
       </article>
@@ -105,7 +105,7 @@ permalink: /
     <div class="timeline">
       <article class="timeline-item reveal">
         <div class="timeline-date">2023 — NOW</div>
-        <div class="timeline-logo brand-monogram brand-wide" aria-hidden="true">MSG</div>
+        <div class="timeline-logo"><img class="logo-on-dark" src="{{ '/assets/img/companies/markerstudy-group-on-dark.svg' | relative_url }}" width="135" height="30" loading="lazy" decoding="async" alt=""><img class="logo-on-light" src="{{ '/assets/img/companies/markerstudy-group.svg' | relative_url }}" width="135" height="30" loading="lazy" decoding="async" alt=""></div>
         <div class="timeline-copy">
           <p class="role-company">Markerstudy Group · London</p>
           <h3>Senior Data Science & MLOps Analyst</h3>
@@ -120,9 +120,9 @@ permalink: /
 
       <article class="timeline-item reveal">
         <div class="timeline-date">2022 — 2023</div>
-        <div class="timeline-logo brand-monogram brand-wide" aria-hidden="true">CAP</div>
+        <div class="timeline-logo"><img class="logo-on-dark" src="{{ '/assets/img/companies/capgemini-invent-on-dark.svg' | relative_url }}" width="136" height="21" loading="lazy" decoding="async" alt=""><img class="logo-on-light" src="{{ '/assets/img/companies/capgemini-invent.svg' | relative_url }}" width="136" height="21" loading="lazy" decoding="async" alt=""></div>
         <div class="timeline-copy">
-          <p class="role-company">Capgemini Invent · Bangalore</p>
+          <p class="role-company">Capgemini Invent</p>
           <h3>Associate Consultant — Data Science & MLOps</h3>
           <p>Delivered ML systems in enterprise environments where maintainability, adoption and governance mattered as much as model quality.</p>
           <ul>
@@ -135,9 +135,9 @@ permalink: /
 
       <article class="timeline-item reveal">
         <div class="timeline-date">2021 — 2022</div>
-        <div class="timeline-logo brand-monogram">IT</div>
+        <div class="timeline-logo"><img class="logo-on-dark" src="{{ '/assets/img/companies/ittstar-on-dark.png' | relative_url }}" width="68" height="45" loading="lazy" decoding="async" alt=""><img class="logo-on-light" src="{{ '/assets/img/companies/ittstar.png' | relative_url }}" width="68" height="45" loading="lazy" decoding="async" alt=""></div>
         <div class="timeline-copy">
-          <p class="role-company">ITTStar Consulting · Bangalore</p>
+          <p class="role-company">ITTStar Consulting</p>
           <h3>Associate Data Scientist</h3>
           <p>Worked across healthcare data, computer vision and business intelligence on AWS.</p>
           <ul>
@@ -150,9 +150,9 @@ permalink: /
 
       <article class="timeline-item reveal">
         <div class="timeline-date">2019 — 2020</div>
-        <div class="timeline-logo brand-monogram">EA</div>
+        <div class="timeline-logo"><img class="logo-on-dark" src="{{ '/assets/img/companies/ethna-attributes-on-dark.png' | relative_url }}" width="92" height="38" loading="lazy" decoding="async" alt=""><img class="logo-on-light" src="{{ '/assets/img/companies/ethna-attributes.png' | relative_url }}" width="92" height="38" loading="lazy" decoding="async" alt=""></div>
         <div class="timeline-copy">
-          <p class="role-company">Ethna Attributes · Chennai</p>
+          <p class="role-company">Ethna Attributes</p>
           <h3>Engineering Intern</h3>
           <p>Developed machine-learning approaches for predictive maintenance and tool-wear analysis, leading to published conference research.</p>
         </div>
@@ -167,37 +167,76 @@ permalink: /
       <p class="eyebrow">03 / Working stack</p>
       <h2>Tools are choices, not identity.</h2>
     </div>
-    <p>A deliberately small set of technologies for modelling, delivery, observability and governance.</p>
+    <p>A deliberately small set, chosen for the job each one does. Every tool links to its official docs.</p>
   </div>
 
   <div class="stack-grid">
     <article class="stack-group reveal">
       <div class="stack-group-head"><span>01</span><h3>Model</h3></div>
       <div class="logo-grid">
-        <div class="tech-logo"><img src="{{ '/assets/img/tech/python.svg' | relative_url }}" width="24" height="24" loading="lazy" decoding="async" alt=""><span>Python</span></div>
-        <div class="tech-logo"><img src="{{ '/assets/img/tech/pytorch.svg' | relative_url }}" width="24" height="24" loading="lazy" decoding="async" alt=""><span>PyTorch</span></div>
-        <div class="tech-logo"><img src="{{ '/assets/img/tech/scikitlearn.svg' | relative_url }}" width="24" height="24" loading="lazy" decoding="async" alt=""><span>scikit-learn</span></div>
-        <div class="tech-logo"><span class="tech-mark" aria-hidden="true">XGB</span><span>XGBoost</span></div>
+        <div class="tech-logo">
+          <p class="tech-kind">Language</p>
+          {% include tool.html name="Python" logo="python.svg" url="https://docs.python.org/3/" %}
+        </div>
+        <div class="tech-logo">
+          <p class="tech-kind">Deep learning</p>
+          {% include tool.html name="PyTorch" logo="pytorch.svg" url="https://docs.pytorch.org/docs/stable/index.html" %}
+        </div>
+        <div class="tech-logo">
+          <p class="tech-kind">Classical ML</p>
+          {% include tool.html name="scikit-learn" logo="scikitlearn.svg" url="https://scikit-learn.org/stable/" dark="scikitlearn-on-dark.svg" %}
+        </div>
+        <div class="tech-logo">
+          <p class="tech-kind">Tree-based ML</p>
+          {% include tool.html name="XGBoost" logo="xgboost.png" url="https://xgboost.readthedocs.io/en/stable/" wordmark=true %}
+          {% include tool.html name="LightGBM" logo="lightgbm.svg" url="https://lightgbm.readthedocs.io/en/stable/" %}
+        </div>
       </div>
     </article>
 
     <article class="stack-group reveal">
       <div class="stack-group-head"><span>02</span><h3>Ship</h3></div>
       <div class="logo-grid">
-        <div class="tech-logo"><img src="{{ '/assets/img/tech/docker.svg' | relative_url }}" width="24" height="24" loading="lazy" decoding="async" alt=""><span>Docker</span></div>
-        <div class="tech-logo"><img src="{{ '/assets/img/tech/kubernetes.svg' | relative_url }}" width="24" height="24" loading="lazy" decoding="async" alt=""><span>Kubernetes</span></div>
-        <div class="tech-logo"><img src="{{ '/assets/img/tech/githubactions.svg' | relative_url }}" width="24" height="24" loading="lazy" decoding="async" alt=""><span>CI / CD</span></div>
-        <div class="tech-logo"><img src="{{ '/assets/img/tech/mlflow.svg' | relative_url }}" width="24" height="24" loading="lazy" decoding="async" alt=""><span>MLflow</span></div>
+        <div class="tech-logo">
+          <p class="tech-kind">Containers</p>
+          {% include tool.html name="Docker" logo="docker.svg" url="https://docs.docker.com/" %}
+        </div>
+        <div class="tech-logo">
+          <p class="tech-kind">Orchestration</p>
+          {% include tool.html name="Kubernetes" logo="kubernetes.svg" url="https://kubernetes.io/docs/home/" %}
+        </div>
+        <div class="tech-logo">
+          <p class="tech-kind">Model tracking</p>
+          {% include tool.html name="MLflow" logo="mlflow.svg" url="https://mlflow.org/docs/latest/" %}
+        </div>
+        <div class="tech-logo">
+          <p class="tech-kind">CI / CD</p>
+          {% include tool.html name="Azure DevOps" logo="azuredevops.svg" url="https://learn.microsoft.com/en-us/azure/devops/" %}
+          {% include tool.html name="GitHub Actions" logo="githubactions.svg" url="https://docs.github.com/en/actions" %}
+        </div>
       </div>
     </article>
 
     <article class="stack-group reveal">
       <div class="stack-group-head"><span>03</span><h3>Operate</h3></div>
       <div class="logo-grid">
-        <div class="tech-logo"><img src="{{ '/assets/img/tech/microsoftazure.svg' | relative_url }}" width="24" height="24" loading="lazy" decoding="async" alt=""><span>Azure</span></div>
-        <div class="tech-logo"><img src="{{ '/assets/img/tech/amazonwebservices.svg' | relative_url }}" width="24" height="24" loading="lazy" decoding="async" alt=""><span>AWS</span></div>
-        <div class="tech-logo"><img src="{{ '/assets/img/tech/databricks.svg' | relative_url }}" width="24" height="24" loading="lazy" decoding="async" alt=""><span>Databricks</span></div>
-        <div class="tech-logo"><img src="{{ '/assets/img/tech/grafana.svg' | relative_url }}" width="24" height="24" loading="lazy" decoding="async" alt=""><span>Observe</span></div>
+        <div class="tech-logo">
+          <p class="tech-kind">Lakehouse</p>
+          {% include tool.html name="Databricks" logo="databricks.svg" url="https://docs.databricks.com/" %}
+        </div>
+        <div class="tech-logo">
+          <p class="tech-kind">Data warehouse</p>
+          {% include tool.html name="Snowflake" logo="snowflake.svg" url="https://docs.snowflake.com/" %}
+        </div>
+        <div class="tech-logo">
+          <p class="tech-kind">Monitoring</p>
+          {% include tool.html name="Grafana" logo="grafana.svg" url="https://grafana.com/docs/" %}
+        </div>
+        <div class="tech-logo">
+          <p class="tech-kind">Cloud</p>
+          {% include tool.html name="Azure" logo="microsoftazure.svg" url="https://learn.microsoft.com/en-us/azure/" %}
+          {% include tool.html name="AWS" logo="amazonwebservices.svg" url="https://docs.aws.amazon.com/" dark="amazonwebservices-on-dark.svg" %}
+        </div>
       </div>
     </article>
   </div>
