@@ -140,10 +140,13 @@
   // Drift orbit on the homepage. Without this script, or with reduced motion, it is a still picture.
   const orbit = document.querySelector('[data-orbit]');
   if (orbit && !reducedMotion.matches && 'IntersectionObserver' in window) {
-    const satellites = [...orbit.querySelectorAll('[data-sat]')].map((element) => ({
+    // Start angles are spaced so that satellites and labels never meet where the orbits cross.
+    const satellites = [...orbit.querySelectorAll('[data-start]')].map((element) => ({
       element,
       craft: element.querySelector('.sat-craft'),
-      start: Number(element.dataset.sat),
+      label: element.querySelector('text'),
+      tilt: Number(element.dataset.tilt),
+      start: Number(element.dataset.start),
       drifts: element.classList.contains('sat-model'),
     }));
     const gap = orbit.querySelector('[data-orbit-gap]');
@@ -154,21 +157,25 @@
       drift: { drift: 'DETECTED', release: 'HELD', rollback: 'READY' },
       correcting: { drift: 'CORRECTING', release: 'HELD', rollback: 'ACTIVE' },
     };
-    const tilt = -12 * (Math.PI / 180);
     const degreesPerSecond = 6;
+    const radians = (degrees) => degrees * (Math.PI / 180);
     const ease = (value) => value * value * (3 - 2 * value);
     const between = (value, from, to) => ease(Math.min(Math.max((value - from) / (to - from), 0), 1));
 
-    // Position on the tilted orbit, matching the ellipse drawn in hero.html.
-    const place = (degrees, distance = 1) => {
-      const angle = degrees * (Math.PI / 180);
-      const x = 170 * Math.cos(angle) * distance;
-      const y = 96 * Math.sin(angle) * distance;
+    // Offset from the core along a tilted orbit, matching the ellipses drawn in hero.html.
+    const place = (tilt, degrees, distance = 1) => {
+      const x = 150 * Math.cos(radians(degrees)) * distance;
+      const y = 73 * Math.sin(radians(degrees)) * distance;
       return [
-        250 + x * Math.cos(tilt) - y * Math.sin(tilt),
-        165 + x * Math.sin(tilt) + y * Math.cos(tilt),
-      ].map((value) => value.toFixed(1));
+        x * Math.cos(radians(tilt)) - y * Math.sin(radians(tilt)),
+        x * Math.sin(radians(tilt)) + y * Math.cos(radians(tilt)),
+      ];
     };
+    const point = (x, y) => `${(250 + x).toFixed(1)} ${(165 + y).toFixed(1)}`;
+
+    const measure = () => satellites.forEach((satellite) => {
+      satellite.labelWidth = satellite.label.getComputedTextLength();
+    });
 
     const setState = (state) => {
       if (orbit.dataset.state === state) return;
@@ -184,16 +191,21 @@
       if (cycle >= 12 && cycle < 15.5) setState('correcting');
       else setState(drift > 0.25 ? 'drift' : 'nominal');
 
-      satellites.forEach(({ element, craft, start, drifts }) => {
+      satellites.forEach(({ element, craft, label, labelWidth, tilt, start, drifts }) => {
         const degrees = start + seconds * degreesPerSecond;
-        const [x, y] = place(degrees, drifts ? 1 + drift * 0.24 : 1);
-        element.setAttribute('transform', `translate(${x} ${y})`);
-        craft.setAttribute('transform', `rotate(${(Math.atan2(y - 165, x - 250) * 180 / Math.PI - 90).toFixed(1)})`);
+        const [x, y] = place(tilt, degrees, drifts ? 1 + drift * 0.24 : 1);
+        const distance = Math.hypot(x, y);
+        element.setAttribute('transform', `translate(${point(x, y)})`);
+        craft.setAttribute('transform', `rotate(${(Math.atan2(y, x) * (180 / Math.PI) - 90).toFixed(1)})`);
+        // Labels sit on the far side from the core, so they never cover it.
+        // The model's label leaves extra room for its thruster.
+        label.setAttribute('x', ((x / distance) * (labelWidth / 2 + (drifts ? 26 : 16))).toFixed(1));
+        label.setAttribute('y', ((y / distance) * (drifts ? 32 : 27) + 5).toFixed(1));
         if (!drifts) return;
-        const [plannedX, plannedY] = place(degrees);
-        gap.setAttribute('d', `M${plannedX} ${plannedY}L${x} ${y}`);
-        target.setAttribute('cx', plannedX);
-        target.setAttribute('cy', plannedY);
+        const [plannedX, plannedY] = place(tilt, degrees);
+        gap.setAttribute('d', `M${point(plannedX, plannedY)}L${point(x, y)}`);
+        target.setAttribute('cx', (250 + plannedX).toFixed(1));
+        target.setAttribute('cy', (165 + plannedY).toFixed(1));
       });
     };
 
@@ -204,7 +216,7 @@
     let paused = false;
 
     const step = (now) => {
-      elapsed += Math.min(now - last, 100) / 1000;
+      elapsed += Math.min(Math.max(now - last, 0), 100) / 1000;
       last = now;
       draw(elapsed);
       frame = requestAnimationFrame(step);
@@ -216,6 +228,10 @@
       last = performance.now();
       frame = requestAnimationFrame(step);
     };
+
+    measure();
+    document.fonts?.ready.then(measure);
+    window.addEventListener('resize', measure);
 
     orbit.querySelector('[data-orbit-note]').hidden = true;
     toggle.hidden = false;

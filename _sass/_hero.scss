@@ -270,14 +270,6 @@
   text-anchor: middle;
 }
 
-.orbit-path {
-  fill: none;
-  stroke: var(--line-strong);
-  stroke-dasharray: 5 6;
-  stroke-width: 1.5;
-}
-
-/* Background orbits, for depth. The satellites follow .orbit-path. */
 .orbit-rail {
   fill: none;
   stroke: var(--line-strong);
