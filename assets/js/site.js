@@ -137,6 +137,103 @@
     });
   }
 
+  // Drift orbit on the homepage. Without this script, or with reduced motion, it is a still picture.
+  const orbit = document.querySelector('[data-orbit]');
+  if (orbit && !reducedMotion.matches && 'IntersectionObserver' in window) {
+    const satellites = [...orbit.querySelectorAll('[data-sat]')].map((element) => ({
+      element,
+      craft: element.querySelector('.sat-craft'),
+      start: Number(element.dataset.sat),
+      drifts: element.classList.contains('sat-model'),
+    }));
+    const gap = orbit.querySelector('[data-orbit-gap]');
+    const target = orbit.querySelector('[data-orbit-target]');
+    const toggle = orbit.querySelector('[data-orbit-toggle]');
+    const labels = {
+      nominal: { drift: 'MONITORED', release: 'GATED', rollback: 'READY' },
+      drift: { drift: 'DETECTED', release: 'HELD', rollback: 'READY' },
+      correcting: { drift: 'CORRECTING', release: 'HELD', rollback: 'ACTIVE' },
+    };
+    const tilt = -12 * (Math.PI / 180);
+    const degreesPerSecond = 6;
+    const ease = (value) => value * value * (3 - 2 * value);
+    const between = (value, from, to) => ease(Math.min(Math.max((value - from) / (to - from), 0), 1));
+
+    // Position on the tilted orbit, matching the ellipse drawn in hero.html.
+    const place = (degrees, distance = 1) => {
+      const angle = degrees * (Math.PI / 180);
+      const x = 170 * Math.cos(angle) * distance;
+      const y = 96 * Math.sin(angle) * distance;
+      return [
+        250 + x * Math.cos(tilt) - y * Math.sin(tilt),
+        165 + x * Math.sin(tilt) + y * Math.cos(tilt),
+      ].map((value) => value.toFixed(1));
+    };
+
+    const setState = (state) => {
+      if (orbit.dataset.state === state) return;
+      orbit.dataset.state = state;
+      orbit.querySelectorAll('[data-orbit-text]').forEach((element) => {
+        element.textContent = labels[state][element.dataset.orbitText];
+      });
+    };
+
+    const draw = (seconds) => {
+      const cycle = seconds % 18;
+      const drift = between(cycle, 5, 10) - between(cycle, 12, 15.5);
+      if (cycle >= 12 && cycle < 15.5) setState('correcting');
+      else setState(drift > 0.25 ? 'drift' : 'nominal');
+
+      satellites.forEach(({ element, craft, start, drifts }) => {
+        const degrees = start + seconds * degreesPerSecond;
+        const [x, y] = place(degrees, drifts ? 1 + drift * 0.24 : 1);
+        element.setAttribute('transform', `translate(${x} ${y})`);
+        craft.setAttribute('transform', `rotate(${(Math.atan2(y - 165, x - 250) * 180 / Math.PI - 90).toFixed(1)})`);
+        if (!drifts) return;
+        const [plannedX, plannedY] = place(degrees);
+        gap.setAttribute('d', `M${plannedX} ${plannedY}L${x} ${y}`);
+        target.setAttribute('cx', plannedX);
+        target.setAttribute('cy', plannedY);
+      });
+    };
+
+    let elapsed = 0;
+    let last = 0;
+    let frame = 0;
+    let visible = false;
+    let paused = false;
+
+    const step = (now) => {
+      elapsed += Math.min(now - last, 100) / 1000;
+      last = now;
+      draw(elapsed);
+      frame = requestAnimationFrame(step);
+    };
+
+    const update = () => {
+      cancelAnimationFrame(frame);
+      if (!visible || paused) return;
+      last = performance.now();
+      frame = requestAnimationFrame(step);
+    };
+
+    orbit.querySelector('[data-orbit-note]').hidden = true;
+    toggle.hidden = false;
+    toggle.setAttribute('aria-label', 'Pause animation');
+    toggle.addEventListener('click', () => {
+      paused = !paused;
+      orbit.classList.toggle('is-paused', paused);
+      toggle.textContent = paused ? 'PLAY' : 'PAUSE';
+      toggle.setAttribute('aria-label', paused ? 'Play animation' : 'Pause animation');
+      update();
+    });
+
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      update();
+    }).observe(orbit);
+  }
+
   const article = document.querySelector('[data-article-body]');
   const toc = document.querySelector('[data-toc]');
   const headings = article
