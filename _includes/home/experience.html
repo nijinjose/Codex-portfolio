@@ -1,0 +1,32 @@
+<section class="section section-lined" id="experience">
+  <div class="shell">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">02 / Experience</p>
+        <h2>A chronology of shipped systems.</h2>
+      </div>
+      <p>Dates, context and evidence—without turning a résumé into a wall of badges.</p>
+    </div>
+
+    <div class="timeline">
+      {% for job in site.data.experience %}
+      <article class="timeline-item reveal">
+        <div class="timeline-date">{{ job.dates }}</div>
+        <div class="timeline-logo"><img class="logo-on-dark" src="{{ '/assets/img/companies/' | append: job.logo_on_dark | relative_url }}" width="{{ job.logo_width }}" height="{{ job.logo_height }}" loading="lazy" decoding="async" alt=""><img class="logo-on-light" src="{{ '/assets/img/companies/' | append: job.logo | relative_url }}" width="{{ job.logo_width }}" height="{{ job.logo_height }}" loading="lazy" decoding="async" alt=""></div>
+        <div class="timeline-copy">
+          <p class="role-company">{{ job.company }}{% if job.location %} · {{ job.location }}{% endif %}</p>
+          <h3>{{ job.role }}</h3>
+          <p>{{ job.summary }}</p>
+          {% if job.highlights %}
+          <ul>
+            {% for highlight in job.highlights %}
+            <li>{{ highlight }}</li>
+            {% endfor %}
+          </ul>
+          {% endif %}
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>

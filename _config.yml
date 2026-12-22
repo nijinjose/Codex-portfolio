@@ -53,25 +53,10 @@ social:
   github: "https://github.com/nijinjose"
   linkedin: "https://linkedin.com/in/nijinjose"
 
-# Logos shown next to project tags. Files live in assets/img/tech.
-# Tags without an entry here are shown as plain text.
-tag_logos:
-  python: python.svg
-  gemini: gemini.svg
-  gradio: gradio.svg
-  grok-api: grok-mono.svg
-
 exclude:
   - Gemfile
   - Gemfile.lock
   - tests
   - README.md
-  - LICENSE.txt
   - node_modules
   - vendor
-  - _bibliography
-  - _pages
-  - .icloud-offload-backup-20260804
-  - assets/img/prof_pic.jpg
-  - assets/img/companies/capgemini.jpg
-  - assets/img/companies/msg.jpg
