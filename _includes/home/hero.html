@@ -1,3 +1,5 @@
+<div class="starfield" aria-hidden="true"></div>
+
 <section class="hero shell">
   <div class="hero-copy">
     <div class="availability"><span></span> Building production AI systems</div>
@@ -16,28 +18,47 @@
     </div>
   </div>
 
-  <div class="hero-visual" role="img" aria-label="A production machine-learning system from data to monitored decisions">
+  <div class="hero-visual" data-orbit data-state="nominal">
     <div class="system-frame">
       <div class="system-frame-head">
         <span><i></i>PRODUCTION LOOP</span>
-        <small>4 STAGES</small>
+        <small data-orbit-note>4 STAGES</small>
+        <button class="orbit-toggle" type="button" data-orbit-toggle hidden>PAUSE</button>
       </div>
-      <div class="system-map" aria-hidden="true">
-        <div class="map-rail rail-one"></div>
-        <div class="map-rail rail-two"></div>
-        <div class="map-node node-data"><span>01</span><strong>DATA</strong><small>validated</small></div>
-        <div class="map-node node-model"><span>02</span><strong>MODEL</strong><small>versioned</small></div>
-        <div class="map-node node-serve"><span>03</span><strong>SERVE</strong><small>controlled</small></div>
-        <div class="map-node node-observe"><span>04</span><strong>OBSERVE</strong><small>actionable</small></div>
-        <div class="map-core"><span>ML</span><i></i><i></i><i></i></div>
+      <div class="system-map" role="img" aria-label="Illustration: data, model, serve and observe orbit a machine-learning core. The model drifts off course, the drift is detected, and a correction returns it to its orbit.">
+        <svg viewBox="0 0 500 330" aria-hidden="true">
+          <ellipse class="orbit-rail" cx="250" cy="165" rx="150" ry="73" transform="rotate(30 250 165)"/>
+          <ellipse class="orbit-rail" cx="250" cy="165" rx="150" ry="73" transform="rotate(-30 250 165)"/>
+          <circle class="orbit-halo" cx="250" cy="165" r="57"/>
+          <circle class="orbit-core" cx="250" cy="165" r="42"/>
+          <g class="orbit-core-dots"><circle cx="250" cy="133.5" r="2.5"/><circle cx="276.5" cy="188.5" r="2.5"/><circle cx="222.5" cy="187.5" r="2.5"/></g>
+          <text class="orbit-core-label" x="250" y="171">ML</text>
+          <g class="orbit-gap"><path data-orbit-gap d="M359.6 72.9h0"/><circle data-orbit-target cx="359.6" cy="72.9" r="6"/></g>
+          <g class="sat sat-data" data-tilt="30" data-start="180" transform="translate(120.1 90.0)">
+            <g class="sat-craft" transform="rotate(-240.0)"><path class="sat-burn" d="M-4 8 0 20 4 8z"/><path d="M-9 0h18"/><rect x="-21" y="-5" width="12" height="10" rx="1"/><rect x="9" y="-5" width="12" height="10" rx="1"/><rect class="sat-body" x="-6" y="-6" width="12" height="12" rx="3"/></g>
+            <text x="-29.6" y="-8.5">DATA</text>
+          </g>
+          <g class="sat sat-model" data-tilt="-30" data-start="340" transform="translate(359.6 72.9)">
+            <g class="sat-craft" transform="rotate(-130.0)"><path class="sat-burn" d="M-4 8 0 20 4 8z"/><path d="M-9 0h18"/><rect x="-21" y="-5" width="12" height="10" rx="1"/><rect x="9" y="-5" width="12" height="10" rx="1"/><rect class="sat-body" x="-6" y="-6" width="12" height="12" rx="3"/></g>
+            <text x="29.7" y="-12.4">MODEL</text>
+          </g>
+          <g class="sat sat-serve" data-tilt="30" data-start="0" transform="translate(379.9 240.0)">
+            <g class="sat-craft" transform="rotate(-60.0)"><path class="sat-burn" d="M-4 8 0 20 4 8z"/><path d="M-9 0h18"/><rect x="-21" y="-5" width="12" height="10" rx="1"/><rect x="9" y="-5" width="12" height="10" rx="1"/><rect class="sat-body" x="-6" y="-6" width="12" height="12" rx="3"/></g>
+            <text x="33.6" y="18.5">SERVE</text>
+          </g>
+          <g class="sat sat-observe" data-tilt="-30" data-start="160" transform="translate(140.4 257.1)">
+            <g class="sat-craft" transform="rotate(50.0)"><path class="sat-burn" d="M-4 8 0 20 4 8z"/><path d="M-9 0h18"/><rect x="-21" y="-5" width="12" height="10" rx="1"/><rect x="9" y="-5" width="12" height="10" rx="1"/><rect class="sat-body" x="-6" y="-6" width="12" height="12" rx="3"/></g>
+            <text x="-36.6" y="22.4">OBSERVE</text>
+          </g>
+        </svg>
       </div>
-      <div class="system-readout">
+      <div class="system-readout" aria-hidden="true">
         <div><span>LATENCY</span><strong>TRACKED</strong></div>
-        <div><span>DRIFT</span><strong>MONITORED</strong></div>
-        <div><span>RELEASE</span><strong>GATED</strong></div>
+        <div><span>DRIFT</span><strong data-orbit-text="drift">MONITORED</strong></div>
+        <div><span>RELEASE</span><strong data-orbit-text="release">GATED</strong></div>
       </div>
     </div>
-    <div class="signal-card signal-top"><span>ROLLBACK</span><strong>READY</strong></div>
-    <div class="signal-card signal-bottom"><span>FEEDBACK</span><strong>CLOSED</strong></div>
+    <div class="signal-card signal-top" aria-hidden="true"><span>ROLLBACK</span><strong data-orbit-text="rollback">READY</strong></div>
+    <div class="signal-card signal-bottom" aria-hidden="true"><span>FEEDBACK</span><strong>CLOSED</strong></div>
   </div>
 </section>
