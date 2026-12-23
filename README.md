@@ -6,18 +6,6 @@ Portfolio of Nijin Jose, ML systems engineer. Built with Jekyll and hosted on Gi
 
 **Live:** https://nijinjose.github.io/Codex-portfolio/
 
-## Development
-
-Requires Ruby 3.2+. The checks also need Node 22+ and Chrome.
-
-```sh
-bundle install
-bundle exec jekyll serve        # http://localhost:4000/Codex-portfolio/
-
-bundle exec jekyll build
-node tests/check-site.mjs       # links, scripts, layout and contrast
-```
-
 ## Structure
 
 | Path | Contents |
