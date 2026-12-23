@@ -137,6 +137,119 @@
     });
   }
 
+  // Drift orbit on the homepage. Without this script, or with reduced motion, it is a still picture.
+  const orbit = document.querySelector('[data-orbit]');
+  if (orbit && !reducedMotion.matches && 'IntersectionObserver' in window) {
+    // Start angles are spaced so that satellites and labels never meet where the orbits cross.
+    const satellites = [...orbit.querySelectorAll('[data-start]')].map((element) => ({
+      element,
+      craft: element.querySelector('.sat-craft'),
+      label: element.querySelector('text'),
+      tilt: Number(element.dataset.tilt),
+      start: Number(element.dataset.start),
+      drifts: element.classList.contains('sat-model'),
+    }));
+    const gap = orbit.querySelector('[data-orbit-gap]');
+    const target = orbit.querySelector('[data-orbit-target]');
+    const toggle = orbit.querySelector('[data-orbit-toggle]');
+    const labels = {
+      nominal: { drift: 'MONITORED', release: 'GATED', rollback: 'READY' },
+      drift: { drift: 'DETECTED', release: 'HELD', rollback: 'READY' },
+      correcting: { drift: 'CORRECTING', release: 'HELD', rollback: 'ACTIVE' },
+    };
+    const degreesPerSecond = 6;
+    const radians = (degrees) => degrees * (Math.PI / 180);
+    const ease = (value) => value * value * (3 - 2 * value);
+    const between = (value, from, to) => ease(Math.min(Math.max((value - from) / (to - from), 0), 1));
+
+    // Offset from the core along a tilted orbit, matching the ellipses drawn in hero.html.
+    const place = (tilt, degrees, distance = 1) => {
+      const x = 150 * Math.cos(radians(degrees)) * distance;
+      const y = 73 * Math.sin(radians(degrees)) * distance;
+      return [
+        x * Math.cos(radians(tilt)) - y * Math.sin(radians(tilt)),
+        x * Math.sin(radians(tilt)) + y * Math.cos(radians(tilt)),
+      ];
+    };
+    const point = (x, y) => `${(250 + x).toFixed(1)} ${(165 + y).toFixed(1)}`;
+
+    const measure = () => satellites.forEach((satellite) => {
+      satellite.labelWidth = satellite.label.getComputedTextLength();
+    });
+
+    const setState = (state) => {
+      if (orbit.dataset.state === state) return;
+      orbit.dataset.state = state;
+      orbit.querySelectorAll('[data-orbit-text]').forEach((element) => {
+        element.textContent = labels[state][element.dataset.orbitText];
+      });
+    };
+
+    const draw = (seconds) => {
+      const cycle = seconds % 18;
+      const drift = between(cycle, 5, 10) - between(cycle, 12, 15.5);
+      if (cycle >= 12 && cycle < 15.5) setState('correcting');
+      else setState(drift > 0.25 ? 'drift' : 'nominal');
+
+      satellites.forEach(({ element, craft, label, labelWidth, tilt, start, drifts }) => {
+        const degrees = start + seconds * degreesPerSecond;
+        const [x, y] = place(tilt, degrees, drifts ? 1 + drift * 0.24 : 1);
+        const distance = Math.hypot(x, y);
+        element.setAttribute('transform', `translate(${point(x, y)})`);
+        craft.setAttribute('transform', `rotate(${(Math.atan2(y, x) * (180 / Math.PI) - 90).toFixed(1)})`);
+        // Labels sit on the far side from the core, so they never cover it.
+        // The model's label leaves extra room for its thruster.
+        label.setAttribute('x', ((x / distance) * (labelWidth / 2 + (drifts ? 26 : 16))).toFixed(1));
+        label.setAttribute('y', ((y / distance) * (drifts ? 32 : 27) + 5).toFixed(1));
+        if (!drifts) return;
+        const [plannedX, plannedY] = place(tilt, degrees);
+        gap.setAttribute('d', `M${point(plannedX, plannedY)}L${point(x, y)}`);
+        target.setAttribute('cx', (250 + plannedX).toFixed(1));
+        target.setAttribute('cy', (165 + plannedY).toFixed(1));
+      });
+    };
+
+    let elapsed = 0;
+    let last = 0;
+    let frame = 0;
+    let visible = false;
+    let paused = false;
+
+    const step = (now) => {
+      elapsed += Math.min(Math.max(now - last, 0), 100) / 1000;
+      last = now;
+      draw(elapsed);
+      frame = requestAnimationFrame(step);
+    };
+
+    const update = () => {
+      cancelAnimationFrame(frame);
+      if (!visible || paused) return;
+      last = performance.now();
+      frame = requestAnimationFrame(step);
+    };
+
+    measure();
+    document.fonts?.ready.then(measure);
+    window.addEventListener('resize', measure);
+
+    orbit.querySelector('[data-orbit-note]').hidden = true;
+    toggle.hidden = false;
+    toggle.setAttribute('aria-label', 'Pause animation');
+    toggle.addEventListener('click', () => {
+      paused = !paused;
+      orbit.classList.toggle('is-paused', paused);
+      toggle.textContent = paused ? 'PLAY' : 'PAUSE';
+      toggle.setAttribute('aria-label', paused ? 'Play animation' : 'Pause animation');
+      update();
+    });
+
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      update();
+    }).observe(orbit);
+  }
+
   const article = document.querySelector('[data-article-body]');
   const toc = document.querySelector('[data-toc]');
   const headings = article

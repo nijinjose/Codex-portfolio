@@ -259,22 +259,9 @@
     transform: translate(-50%, -50%);
   }
 
-  .system-map { height: 280px; }
-  .map-node {
-    width: 104px;
-    min-height: 70px;
-    padding: 9px 10px;
-  }
-
-  .node-data,
-  .node-observe { left: 14px; }
-  .node-model,
-  .node-serve { right: 14px; }
-  .node-data,
-  .node-model { top: 24px; }
-  .node-serve,
-  .node-observe { bottom: 24px; }
-  .map-core { width: 70px; height: 70px; }
+  .system-map { height: 250px; }
+  .system-map text { font-size: 18px; }
+  .system-map .orbit-core-label { font-size: 21px; }
   .system-readout div {
     padding: 12px 10px;
   }
