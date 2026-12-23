@@ -1,0 +1,45 @@
+<section class="lab shell" aria-label="Interactive demo: drift or skew" data-lab data-level="stable">
+  <noscript><p>This page has an interactive demo that needs JavaScript. The article below works without it.</p></noscript>
+  <div class="lab-frame">
+    <div class="lab-head"><span><i></i>MONITORING LAB</span><small>SIMULATED DATA</small></div>
+    <div class="lab-modes" role="group" aria-label="Choose what goes wrong">
+      <button type="button" data-lab-mode="drift" aria-pressed="true"><strong>Customers change</strong><span>Different people arrive</span></button>
+      <button type="button" data-lab-mode="skew" aria-pressed="false"><strong>Pipeline breaks</strong><span>Same people, wrong values</span></button>
+    </div>
+    <div class="lab-body">
+      <div class="lab-charts" data-lab-drag>
+        <p class="lab-caption"><strong>What the model receives</strong><span class="key-training">Training</span><span class="key-live">Live</span></p>
+        <svg class="lab-chart" viewBox="0 0 600 150" preserveAspectRatio="none" aria-hidden="true">
+          <path class="area-training" data-lab-path="trainingArea"/>
+          <path class="area-live" data-lab-path="liveArea"/>
+          <path class="line-live" data-lab-path="liveLine"/>
+          <path class="line-training" data-lab-path="trainingLine"/>
+        </svg>
+        <p class="lab-caption"><strong>What it predicts</strong><span class="key-actual">Actual cost</span><span class="key-model">Model</span><span class="key-error">Error</span></p>
+        <svg class="lab-chart" viewBox="0 0 600 150" preserveAspectRatio="none" aria-hidden="true">
+          <path class="area-error" data-lab-path="errorArea"/>
+          <path class="line-actual" data-lab-path="actualLine"/>
+          <path class="line-model" data-lab-path="modelLine"/>
+        </svg>
+        <p class="lab-axis" aria-hidden="true"><span>0</span><span>5</span><span>10</span><span>15</span><span>20</span></p>
+        <p class="lab-axis-title">Annual mileage, in thousands</p>
+      </div>
+      <div class="lab-panel">
+        <label for="lab-shift" data-lab-label>How far customers have moved</label>
+        <input id="lab-shift" type="range" min="0" max="100" value="0" data-lab-shift>
+        <div class="lab-readout">
+          <div><span>DRIFT SCORE</span><strong><b data-lab-score>0.00</b> <em data-lab-status>STABLE</em></strong></div>
+          <div><span>PREDICTION ERROR</span><strong data-lab-error>5%</strong></div>
+          <div><span>RELEASE</span><strong data-lab-release>GATED</strong></div>
+        </div>
+        <p class="lab-message" role="status" data-lab-message></p>
+        <div class="lab-actions">
+          <button class="button button-secondary" type="button" data-lab-fix="retrain">Retrain the model</button>
+          <button class="button button-secondary" type="button" data-lab-fix="pipeline">Fix the pipeline</button>
+        </div>
+        <button class="lab-reset" type="button" data-lab-reset>Start again</button>
+      </div>
+    </div>
+  </div>
+</section>
+<script src="{{ '/assets/js/drift-or-skew.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
