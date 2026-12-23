@@ -19,4 +19,5 @@ prose: false
       <span class="card-link" aria-hidden="true">Open case study <span class="icon icon-arrow-up-right" aria-hidden="true"></span></span>
     </article>
   {% endfor %}
+  {% for post in site.posts %}{% if post.demo == 'drift-or-skew' %}{% include demos/drift-or-skew-card.html %}{% endif %}{% endfor %}
 </div>

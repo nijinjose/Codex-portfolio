@@ -20,11 +20,22 @@ layout: default
       <pre><code>status: {{ page.status | default: 'shipped' }}
 focus: {{ page.focus | default: 'applied AI' }}
 year: {{ page.date | date: '%Y' }}
-owner: nijinjose
-mode: learn-by-building</code></pre>
+owner: nijinjose</code></pre>
     </div>
   </div>
 </section>
+
+{% if page.visual %}
+  {% assign visual = page.visual %}
+  <figure class="case-visual shell reveal">
+    <div role="img" aria-label="{{ page.visual_alt }}">{% include visual.html %}</div>
+    <figcaption>
+      <p class="eyebrow">At a glance</p>
+      <p>{{ page.visual_caption }}</p>
+      <small>{{ page.visual_note }}</small>
+    </figcaption>
+  </figure>
+{% endif %}
 
 <div class="article-shell shell">
   <article class="article-body prose" data-article-body>

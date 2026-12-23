@@ -10,6 +10,10 @@ repo_public: false
 status: "shipped"
 focus: "structure-aware extraction"
 icon: "ocr"
+visual: ocr
+visual_alt: "A scanned delivery note becomes structured text with its heading, table and note kept. In a batch of four pages, one failure is recorded and the others finish."
+visual_caption: "Headings and tables come out as structured text, ready to search or review. If one page fails, it is recorded and the batch carries on."
+visual_note: "Sample content, for illustration."
 tags:
   - Python
   - Gemini
