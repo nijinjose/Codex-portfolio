@@ -19,6 +19,8 @@ layout: default
   {% endif %}
 </section>
 
+{% if page.demo == 'drift-or-skew' %}{% include demos/drift-or-skew.html %}{% endif %}
+
 <div class="article-shell shell">
   <article class="article-body prose" data-article-body>
     {{ content }}

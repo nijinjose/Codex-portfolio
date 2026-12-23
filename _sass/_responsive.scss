@@ -62,6 +62,10 @@
 
   .article-shell { grid-template-columns: minmax(0, 700px); justify-content: center; }
   .article-aside { display: none; }
+
+  .lab-body { grid-template-columns: 1fr; }
+  .lab-panel { border-top: 1px solid var(--line); border-left: 0; }
+  .lab-message { min-height: 52px; }
 }
 
 @media (max-width: 780px) {
@@ -271,6 +275,14 @@
   }
 
   .signal-card { display: none; }
+
+  .lab-head,
+  .lab-charts,
+  .lab-panel { padding-inline: 18px; }
+  .lab-modes button { padding: 14px 18px; }
+  .lab-caption strong { width: 100%; }
+  .lab-chart { height: 130px; }
+  .lab-message { min-height: 76px; }
 
   .proof-grid strong { font-size: 1.35rem; }
   .proof-grid span { font-size: var(--text-xs); }
