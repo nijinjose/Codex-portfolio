@@ -24,9 +24,9 @@ The customers really are different. The pipeline is doing its job, but the model
 
 The customers are the same, but the live system gives the model a different value from the one used in training. It might be a unit, a default value or a late update. In the demo, kilometres gradually get recorded as miles.
 
-Retraining does nothing here, because the training data was never wrong. The new model is the same as the old one, and the live values are still broken.
+Retraining does nothing here, because the training data was never wrong. The new model is the same as the old one, and the live values are still wrong.
 
-It can be worse if you train on logged live data. The model then learns the broken values, and fixing the pipeline later breaks the model again.
+It can be worse if you train on logged live data. The model then learns the wrong values, and once the pipeline is fixed, its predictions are off again.
 
 ## What to check first
 
