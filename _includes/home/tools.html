@@ -25,9 +25,21 @@
     {% endfor %}
   </div>
 
-  <div class="stack-note">
-    <span>Certifications</span>
-    <p>Microsoft Certified: Machine Learning Operations Engineer Associate</p>
-    <p>AWS Certified Machine Learning – Specialty</p>
+  <div class="cert-path reveal">
+    <h3>Certifications earned</h3>
+    <ol>
+      {% for cert in site.data.certifications %}
+      <li{% if cert.current %} class="is-current"{% endif %}>
+        <span class="cert-badge" aria-hidden="true">
+          <svg viewBox="0 0 64 72"><path d="M32 3 60 19V53L32 69 4 53V19Z"/><path d="M32 10 54 22.6V49.4L32 62 10 49.4V22.6Z"/></svg>
+          {% if cert.logo_on_dark %}<img class="logo-on-dark" src="{{ '/assets/img/tech/' | append: cert.logo_on_dark | relative_url }}" width="24" height="24" loading="lazy" decoding="async" alt=""><img class="logo-on-light" src="{{ '/assets/img/tech/' | append: cert.logo | relative_url }}" width="24" height="24" loading="lazy" decoding="async" alt="">{% else %}<img src="{{ '/assets/img/tech/' | append: cert.logo | relative_url }}" width="24" height="24" loading="lazy" decoding="async" alt="">{% endif %}
+        </span>
+        <div>
+          <p><time datetime="{{ cert.year }}">{{ cert.year }}</time> {{ cert.issuer }}</p>
+          <strong>{% if cert.url %}<a href="{{ cert.url }}" target="_blank" rel="noopener" title="Verify this certification (opens in a new tab)">{{ cert.name }}</a>{% else %}{{ cert.name }}{% endif %}</strong>
+        </div>
+      </li>
+      {% endfor %}
+    </ol>
   </div>
 </section>

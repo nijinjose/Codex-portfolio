@@ -1,0 +1,20 @@
+# Certifications shown under the Working stack section, oldest first.
+# current highlights the one in use today. Add url with the public verification link to make the name a link.
+# Logos live in assets/img/tech.
+
+- year: 2023
+  issuer: AWS Certified
+  name: Machine Learning – Specialty
+  logo: amazonwebservices.svg
+  logo_on_dark: amazonwebservices-on-dark.svg
+
+- year: 2024
+  issuer: Microsoft Certified
+  name: Azure Data Scientist Associate
+  logo: microsoftazure.svg
+
+- year: 2026
+  issuer: Microsoft Certified
+  name: Machine Learning Operations Engineer Associate
+  logo: microsoftazure.svg
+  current: true
