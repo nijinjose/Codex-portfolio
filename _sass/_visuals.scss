@@ -1,0 +1,370 @@
+/* The picture at the top of each case study, and the demo card on the projects page.
+   They show their final state by default. Motion plays once, when they scroll into view. */
+.viz {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  min-height: 230px;
+  padding: 22px;
+  align-items: center;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background:
+    linear-gradient(var(--line) 1px, transparent 1px) 0 -1px / 28px 28px,
+    linear-gradient(90deg, var(--line) 1px, transparent 1px) -1px 0 / 28px 28px,
+    var(--surface-solid);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* Pictures adapt to the width of their frame, not the screen. */
+.case-visual > div { container: visual / inline-size; }
+
+/* Document OCR: a scanned page becomes structured text. */
+.viz-ocr {
+  grid-template-columns: minmax(0, 0.8fr) 20px minmax(0, 1fr);
+  gap: 16px;
+}
+
+.viz-paper {
+  position: relative;
+  display: grid;
+  padding: 16px 14px;
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--text) 9%, var(--surface-solid));
+  color: var(--text-soft);
+  font-family: Georgia, "Times New Roman", serif;
+  transform: rotate(-3deg);
+}
+
+.viz-paper strong { margin-bottom: 8px; font-size: 15px; }
+.viz-paper em { margin-top: 10px; }
+
+.viz-paper div {
+  display: grid;
+  grid-template-columns: 1fr 34px;
+  border: 1px solid var(--line-strong);
+  border-bottom: 0;
+}
+
+.viz-paper div:nth-of-type(3) { border-bottom: 1px solid var(--line-strong); }
+.viz-paper div span { padding: 2px 7px; }
+.viz-paper div span + span { border-left: 1px solid var(--line-strong); }
+
+.viz-beam {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 34px;
+  border-bottom: 2px solid var(--accent);
+  background: linear-gradient(transparent, var(--accent-soft));
+  opacity: 0;
+}
+
+.viz-arrow { width: 18px; color: var(--accent); }
+
+.viz-output {
+  display: grid;
+  padding: 14px;
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  color: var(--text-soft);
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1.7;
+  white-space: pre;
+}
+
+.viz-output b { color: var(--accent); font-weight: 600; }
+
+.viz-batch {
+  display: flex;
+  margin-top: 6px;
+  flex-wrap: wrap;
+  grid-column: 1 / -1;
+  gap: 8px;
+}
+
+.viz-batch span {
+  display: inline-flex;
+  padding: 4px 11px;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface-solid);
+  color: var(--text-soft);
+  font-family: var(--mono);
+  font-size: 12px;
+}
+
+.viz-batch span::before { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); content: ""; }
+.viz-batch .is-failed::before { background: var(--danger); }
+
+/* Banking assistant: what stays local and what crosses to the provider. */
+.viz-banking {
+  grid-template-columns: minmax(0, 1.35fr) minmax(76px, 0.7fr) minmax(0, 1fr);
+  gap: 12px;
+}
+
+.viz-zone {
+  display: grid;
+  padding: 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface-solid);
+  gap: 7px;
+}
+
+.viz-zone small { color: var(--accent); font-family: var(--mono); font-size: 12px; }
+
+.viz-zone span {
+  padding: 5px 9px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text-soft);
+}
+
+.viz-zone .is-temporary { border-style: dashed; }
+.is-remote small { color: var(--cyan); }
+
+.viz-boundary {
+  position: relative;
+  display: grid;
+  align-self: stretch;
+  align-content: center;
+  gap: 26px;
+  color: var(--muted);
+  font-size: 12px;
+  text-align: center;
+}
+
+.viz-boundary::before {
+  position: absolute;
+  inset: 0 auto 0 50%;
+  border-left: 1px dashed var(--line-strong);
+  content: "";
+}
+
+.viz-boundary span { position: relative; padding-bottom: 9px; }
+.viz-boundary b { padding: 1px 6px; background: var(--surface-solid); font-weight: 400; }
+
+.viz-boundary span::after {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 7px;
+  border-bottom: 1px solid var(--line-strong);
+  content: "";
+}
+
+.viz-boundary span::before {
+  position: absolute;
+  bottom: -3px;
+  width: 6px;
+  height: 6px;
+  border: solid var(--muted);
+  border-width: 1px 1px 0 0;
+  content: "";
+}
+
+.viz-out::before { right: 0; transform: rotate(45deg); }
+.viz-back::before { left: 0; transform: rotate(-135deg); }
+
+.viz-dot {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  left: 0;
+  width: 8px;
+  height: 8px;
+  margin: -4px;
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: 0;
+}
+
+/* The figure at the top of a case study. */
+.case-visual {
+  display: grid;
+  margin-bottom: 72px;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--surface);
+}
+
+.case-visual .viz {
+  height: 100%;
+  min-height: 300px;
+  padding: clamp(18px, 4vw, 44px);
+  border: 0;
+  border-radius: 0;
+}
+
+.case-visual .viz-ocr { align-content: center; }
+
+@container visual (min-width: 560px) {
+  .viz-ocr { gap: 20px 26px; }
+  .viz-banking { gap: 20px; font-size: 14px; }
+  .viz-output { font-size: 14px; }
+  .viz-paper { font-size: 15px; }
+  .viz-paper strong { font-size: 18px; }
+  .viz-paper div { grid-template-columns: 1fr 52px; }
+}
+
+@container visual (max-width: 400px) {
+  .viz { padding: 16px 14px; }
+  .viz-ocr { grid-template-columns: minmax(0, 0.8fr) 14px minmax(0, 1fr); gap: 14px 9px; }
+  .viz-arrow { width: 14px; }
+  .viz-paper,
+  .viz-output { padding: 11px 9px; font-size: 12px; }
+  .viz-paper strong { font-size: 14px; }
+  .viz-banking { grid-template-columns: minmax(0, 1.4fr) 58px minmax(0, 1fr); gap: 8px; font-size: 12px; }
+  .viz-zone { padding: 10px 8px; }
+  .viz-zone span { padding: 5px 7px; }
+}
+
+/* On small phones the steps stack from top to bottom. */
+@container visual (max-width: 308px) {
+  .viz-ocr { grid-template-columns: 1fr; justify-items: center; gap: 14px; }
+  .viz-paper { width: min(100%, 190px); }
+  .viz-output { width: 100%; }
+  .viz-arrow { transform: rotate(90deg); }
+}
+
+@container visual (max-width: 290px) {
+  .viz-banking { grid-template-columns: 1fr; }
+  .viz-boundary { padding-block: 8px; grid-template-columns: 1fr 1fr; gap: 0; }
+  .viz-boundary::before { inset: 50% 0 auto; border-top: 1px dashed var(--line-strong); border-left: 0; }
+  .viz-boundary span { padding: 0; }
+  .viz-boundary span::after { display: none; }
+  .viz-boundary span::before { display: none; }
+  .viz-out b::after { content: " ↓"; }
+  .viz-back b::after { content: " ↑"; }
+  .viz-dot { display: none; }
+}
+
+.case-visual figcaption {
+  display: flex;
+  padding: 28px;
+  flex-direction: column;
+  justify-content: center;
+  border-left: 1px solid var(--line);
+}
+
+.case-visual figcaption p:not(.eyebrow) { margin-bottom: 14px; color: var(--text-soft); font-size: 16px; line-height: 1.65; }
+.case-visual figcaption small { color: var(--muted); font-size: 13px; }
+
+/* The wide card that links to an interactive article. */
+.demo-card {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: clamp(28px, 4vw, 56px);
+}
+
+.demo-card::before { display: none; }
+.demo-card-copy { display: flex; flex-direction: column; }
+.demo-card-copy > p:not(.eyebrow) { margin-bottom: 32px; color: var(--muted); font-size: var(--text-body); }
+
+.demo-card-preview {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  padding: 20px;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface-solid);
+}
+
+.demo-card-preview .lab-caption { margin-top: 0; }
+.demo-card-preview .key-live { --key: var(--danger); }
+
+.demo-card-preview svg {
+  width: 100%;
+  height: 100%;
+  min-height: 170px;
+  flex: 1;
+  border-bottom: 1px solid var(--line-strong);
+  background: linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0 / 25% 100%;
+}
+
+.demo-card-preview path { fill: none; stroke-width: 2; vector-effect: non-scaling-stroke; }
+.demo-card-preview .demo-training { stroke: var(--cyan); stroke-dasharray: 6 5; }
+.demo-card-preview .demo-line { stroke: var(--danger); }
+.demo-card-preview .demo-area { fill: var(--danger); opacity: 0.18; }
+.demo-live { transform: translateX(120px); }
+
+.demo-card-readout {
+  display: flex;
+  margin-top: 16px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 18px;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 12px;
+}
+
+.demo-card-readout b { margin-left: 5px; color: var(--text); }
+.demo-card-readout .is-held { color: var(--danger); }
+
+/* Motion, once per reveal. */
+.is-visible .viz-beam { animation: viz-scan 2.4s 0.5s ease-in-out; }
+.is-visible .viz-output > * { animation: viz-appear 0.35s both; }
+
+@for $line from 1 through 7 {
+  .is-visible .viz-output > :nth-child(#{$line}) { animation-delay: #{0.7 + $line * 0.27}s; }
+}
+
+.is-visible .viz-dot { animation: viz-cross 3.6s 0.6s ease-in-out; }
+.is-visible .demo-live { animation: demo-move 2.4s 0.5s var(--ease) backwards; }
+
+@keyframes viz-scan {
+  0% { opacity: 0; transform: translateY(-34px); }
+  12%, 88% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(170px); }
+}
+
+@keyframes viz-appear { from { opacity: 0; } }
+
+@keyframes viz-cross {
+  0% { left: 0; opacity: 0; }
+  10%, 90% { opacity: 1; }
+  45%, 55% { left: 100%; }
+  100% { left: 0; opacity: 0; }
+}
+
+@keyframes demo-move { from { transform: none; } }
+
+@media (max-width: 1040px) {
+  .case-visual { grid-template-columns: 1fr; }
+  .case-visual figcaption { border-top: 1px solid var(--line); border-left: 0; }
+
+  .demo-card-preview { padding: 16px; }
+  .demo-card-preview .lab-caption strong { width: 100%; }
+  .demo-card-readout b { display: block; margin: 2px 0 0; }
+}
+
+@media (max-width: 780px) {
+  /* One column: heading row, picture, then the text and link. */
+  .demo-card { display: flex; gap: 0; }
+  .demo-card-copy { display: contents; }
+  .demo-card-copy > * { order: 2; }
+  .demo-card-copy > .index-card-meta { order: 0; }
+  .demo-card-preview { margin-top: 26px; order: 1; }
+  .demo-card-copy .eyebrow { margin-top: 28px; }
+}
+
+@media (max-width: 520px) {
+  .case-visual { margin-bottom: 48px; }
+  .case-visual figcaption { padding: 22px 18px; }
+}

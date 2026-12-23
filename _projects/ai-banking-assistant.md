@@ -10,6 +10,10 @@ repo_public: false
 status: "prototype"
 focus: "privacy-first LLM interface"
 icon: "banking"
+visual: banking
+visual_alt: "The interface, scope checks and temporary session stay on the user's machine. The question crosses to the Grok API and the answer comes back."
+visual_caption: "The question crosses to the model provider and the answer comes back. The app itself doesn’t build a saved profile."
+visual_note: "Simplified diagram."
 tags:
   - Python
   - Gradio
