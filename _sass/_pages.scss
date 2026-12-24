@@ -103,7 +103,7 @@
 
 .article-shell {
   display: grid;
-  padding-bottom: 110px;
+  padding-bottom: 72px;
   grid-template-columns: minmax(0, 740px) 210px;
   justify-content: space-between;
   gap: 80px;
@@ -367,17 +367,67 @@
   line-height: 1.85;
 }
 
+/* Where to go after a case study or article */
+.next-grid {
+  padding-bottom: 110px;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+}
+
+.next-grid .index-card { padding: clamp(25px, 3vw, 36px); }
+/* A small arc in the corner, clear of the text. */
+.next-grid .index-card::before { right: -70px; bottom: -150px; width: 250px; }
+.next-grid .index-card-meta { min-height: 24px; }
+.next-grid .index-card-meta .icon { color: var(--accent); font-size: 20px; }
+
+.next-grid h2 {
+  margin-top: 30px;
+  font-size: clamp(1.5rem, 2.4vw, 2.1rem);
+}
+
+.next-grid .index-card:last-child h2 { margin-bottom: 26px; }
+
+/* An address keeps its own spelling. */
+.next-grid .index-card:last-child .card-link { letter-spacing: 0; text-transform: none; }
+
+/* Keeps the stars out of the footer on this short page. */
+.site-main:has(> .not-found) { position: relative; overflow: hidden; }
+
 .not-found {
-  display: flex;
+  display: grid;
   min-height: 80vh;
-  padding-top: var(--header-height);
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: center;
+  padding-block: calc(var(--header-height) + 24px) 56px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+  align-items: center;
+  gap: 48px;
 }
 
 .not-found p:not(.eyebrow) {
   max-width: 520px;
   margin-block: 25px 30px;
   color: var(--muted);
+}
+
+/* The satellite waits off its orbit, and flies back when "Return home" is pointed at. */
+.lost { width: 100%; overflow: visible; }
+.lost .sat text { stroke: var(--bg); }
+
+.lost-sat {
+  transform: translate(71px, -60px);
+  transition: transform 900ms var(--ease);
+}
+
+.lost .sat-craft { animation: adrift 9s ease-in-out infinite alternate; }
+.lost .orbit-gap { transition: opacity 300ms ease; }
+
+@keyframes adrift {
+  from { transform: rotate(-150deg); }
+  to { transform: rotate(-95deg); }
+}
+
+.not-found:has(.button:hover, .button:focus-visible) {
+  .lost-sat { transform: none; }
+  .orbit-gap { opacity: 0; }
+  .sat-burn { opacity: 1; }
+  .sat-craft { stroke: var(--accent); animation-play-state: paused; }
+  .sat-body { fill: var(--accent); }
 }

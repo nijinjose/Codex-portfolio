@@ -1,0 +1,29 @@
+{% comment %} Ends a case study or article with the next one to read and a way to get in touch. {% endcomment %}
+{% if page.layout == 'project' %}{% assign items = site.projects | sort: 'importance' %}{% else %}{% assign items = site.posts %}{% endif %}
+{% assign upcoming = items | first %}
+{% assign reached = false %}
+{% for item in items %}
+  {% if reached %}{% assign upcoming = item %}{% assign reached = false %}{% endif %}
+  {% if item.url == page.url %}{% assign reached = true %}{% endif %}
+{% endfor %}
+<nav class="index-grid next-grid shell" aria-label="Where to go next">
+  {% if upcoming.url != page.url %}
+  <article class="index-card">
+    <div class="index-card-meta">
+      {% if page.layout == 'project' %}
+      <span>Next case study</span><span class="icon icon-{{ upcoming.icon | default: 'system' }}" aria-hidden="true"></span>
+      {% else %}
+      <span>Next note</span><span>{{ upcoming.content | number_of_words | divided_by: 200 | plus: 1 }} min</span>
+      {% endif %}
+    </div>
+    <h2><a href="{{ upcoming.url | relative_url }}">{{ upcoming.title }}</a></h2>
+    <p>{{ upcoming.description }}</p>
+    <span class="card-link" aria-hidden="true">Keep reading <span class="icon icon-arrow-right" aria-hidden="true"></span></span>
+  </article>
+  {% endif %}
+  <article class="index-card">
+    <div class="index-card-meta"><span>Get in touch</span></div>
+    <h2><a href="mailto:{{ site.email }}">Start a conversation</a></h2>
+    <span class="card-link" aria-hidden="true">{{ site.email }} <span class="icon icon-arrow-up-right" aria-hidden="true"></span></span>
+  </article>
+</nav>

@@ -58,6 +58,11 @@
   box-sizing: border-box;
 }
 
+/* Pages fade into each other in browsers that support it. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+}
+
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 68px;

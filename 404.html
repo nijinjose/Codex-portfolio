@@ -3,9 +3,26 @@ layout: default
 title: "Page not found"
 permalink: /404.html
 ---
-<section class="not-found shell">
-  <p class="eyebrow">ERROR / 404</p>
-  <h1>This route has no model.</h1>
-  <p>The page may have moved, or the link was never trained on reality.</p>
-  <a class="button button-primary" href="{{ '/' | relative_url }}">Return home</a>
+<div class="starfield" aria-hidden="true"></div>
+<section class="not-found shell" data-state="drift">
+  <div>
+    <p class="eyebrow">ERROR / 404</p>
+    <h1>This route has no model.</h1>
+    <p>The page may have moved, or the link was never trained on reality.</p>
+    <a class="button button-primary" href="{{ '/' | relative_url }}">Return home</a>
+  </div>
+  <svg class="lost" viewBox="0 0 520 380" role="img" aria-label="Illustration: a satellite labelled You has drifted away from its orbit around Home.">
+    <ellipse class="orbit-rail" cx="240" cy="215" rx="150" ry="73" transform="rotate(30 240 215)"/>
+    <ellipse class="orbit-rail" cx="240" cy="215" rx="150" ry="73" transform="rotate(-30 240 215)"/>
+    <circle class="orbit-halo" cx="240" cy="215" r="57"/>
+    <circle class="orbit-core" cx="240" cy="215" r="42"/>
+    <text class="orbit-core-label" x="240" y="220">HOME</text>
+    <g class="orbit-gap"><path d="M349.6 122.9 420.6 62.9"/><circle cx="349.6" cy="122.9" r="6"/></g>
+    <g transform="translate(349.6 122.9)">
+      <g class="sat sat-model lost-sat">
+        <g class="sat-craft" transform="rotate(-130.0)"><path class="sat-burn" d="M-4 8 0 20 4 8z"/><path d="M-9 0h18"/><rect x="-21" y="-5" width="12" height="10" rx="1"/><rect x="9" y="-5" width="12" height="10" rx="1"/><rect class="sat-body" x="-6" y="-6" width="12" height="12" rx="3"/></g>
+        <text x="0" y="42">YOU</text>
+      </g>
+    </g>
+  </svg>
 </section>

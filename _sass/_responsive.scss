@@ -25,6 +25,7 @@
   }
 
   .hero-copy { max-width: 800px; }
+  .lost text { font-size: 19px; }
 
   .hero h1 { font-size: clamp(3rem, 7.2vw, 4.75rem); }
   .hero-visual { width: min(100%, 620px); min-height: 550px; margin: 0 auto; }
@@ -136,10 +137,6 @@
     padding-bottom: 64px;
   }
 
-  .availability {
-    margin-bottom: 26px;
-  }
-
   .hero h1 {
     font-size: clamp(2.25rem, 11.3vw, 4.6rem);
   }
@@ -163,11 +160,6 @@
     padding-block: 72px;
   }
 
-  .section-heading {
-    grid-template-columns: 1fr;
-    gap: 18px;
-  }
-
   .section-heading h2,
   .about-grid > div > h2,
   .contact-section h2,
@@ -180,15 +172,20 @@
 
   .project-grid,
   .index-grid { grid-template-columns: 1fr; }
-  .timeline-item { grid-template-columns: minmax(0, 1fr) auto; gap: 20px 16px; }
+  .timeline-item { grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: none; gap: 20px 16px; }
   .timeline-date { align-self: center; }
-  .timeline-copy { grid-column: 1 / -1; }
+  .timeline-copy { grid-row: auto; grid-column: 1 / -1; }
+  .earlier summary { grid-template-columns: minmax(0, 1fr) auto; }
+  .earlier summary .timeline-date { grid-column: 1 / -1; }
+  .earlier details > div { margin-left: 0; }
+  .earlier-role { flex-direction: column; }
 
   .logo-grid { grid-template-columns: repeat(2, 1fr); }
 
   .writing-row { grid-template-columns: 1fr auto; gap: 10px 18px; }
   .writing-row time { grid-column: 1 / -1; }
   .writing-row > div { grid-column: 1; }
+  .row-label { margin-left: 4px; padding: 3px 8px; }
   .writing-row > span { grid-column: 2; grid-row: 2; }
 
   .about-grid {
@@ -196,11 +193,8 @@
     gap: 36px;
   }
 
-  .principle-grid > div { grid-template-columns: 34px 1fr; }
-  .principle-grid p { grid-column: 2; }
-
   .research-grid { grid-template-columns: 1fr; }
-  .research-grid article { min-height: auto; border-right: 0; border-bottom: 1px solid var(--line); }
+  .research-grid article { min-height: auto; padding-inline: 0; border-right: 0; border-bottom: 1px solid var(--line); }
   .research-grid article:last-child { border-bottom: 0; }
   .research-grid h3 { margin-top: 34px; }
 
@@ -230,6 +224,9 @@
   .writing-index-item h2 { margin-bottom: 0; }
 
   .project-hero-grid { grid-template-columns: 1fr; gap: 55px; }
+
+  .not-found { grid-template-columns: 1fr; align-content: center; gap: 20px; }
+  .lost { max-width: 420px; }
   .project-terminal { transform: none; }
 
   .article-signoff { padding: 28px; }
@@ -242,13 +239,6 @@
 @media (max-width: 520px) {
   .brand-copy small { display: none; }
   .brand { min-width: 0; }
-
-  .availability {
-    font-family: var(--display);
-    font-size: 13px;
-    letter-spacing: 0;
-    text-transform: none;
-  }
 
   .hero-actions { align-items: stretch; flex-direction: column; }
   .hero-actions .button { width: 100%; }
@@ -304,6 +294,12 @@
   .writing-row > div { grid-column: 1 / -1; }
 
   .footer-links { min-width: 0; }
+}
+
+/* The smallest phones: the tool boxes need the full width. */
+@media (max-width: 350px) {
+  .stack-group { padding: 12px; }
+  .tech-logo { padding-inline: 8px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -51,36 +51,6 @@
   gap: clamp(40px, 5vw, 68px);
 }
 
-.availability {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  margin-bottom: clamp(20px, 3.6vh, 34px);
-  padding: 7px 14px 7px 11px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: var(--surface);
-  color: var(--text-soft);
-  font-family: var(--mono);
-  font-size: var(--text-xs);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  backdrop-filter: blur(12px);
-}
-
-.availability span {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--accent);
-  box-shadow: 0 0 0 5px var(--accent-soft), 0 0 18px var(--accent);
-  animation: pulse 2.4s ease-in-out infinite;
-}
-
-@keyframes pulse {
-  50% { opacity: 0.56; transform: scale(0.82); }
-}
-
 .hero h1 {
   max-width: 780px;
   margin-bottom: 24px;
@@ -261,7 +231,8 @@
   height: 100%;
 }
 
-.system-map text {
+.system-map text,
+.lost text {
   fill: var(--text);
   font-family: var(--mono);
   font-size: 14px;
@@ -280,6 +251,7 @@
 .orbit-core { fill: var(--bg); stroke: var(--accent); }
 .orbit-core-dots { fill: var(--cyan); stroke: var(--cyan); stroke-opacity: 0.28; stroke-width: 5; }
 .system-map .orbit-core-label { fill: var(--accent); font-size: 17px; }
+.lost .orbit-core-label { fill: var(--accent); }
 
 .sat-craft {
   fill: var(--surface-solid);

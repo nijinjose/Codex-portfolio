@@ -42,10 +42,12 @@ defaults:
 nav:
   - title: "Work"
     url: "/#work"
+    section: "/projects/"
   - title: "Experience"
     url: "/#experience"
   - title: "Writing"
     url: "/writing/"
+    section: "/writing/"
   - title: "About"
     url: "/#about"
 

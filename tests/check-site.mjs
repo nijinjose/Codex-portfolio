@@ -135,6 +135,8 @@ const checkVisible = async () => {
 const checkLayout = async (width) => {
   const result = { errors: [], warnings: [] };
   await document.fonts.ready;
+  // Text in a closed section has a position but is not shown, so open them all to check it properly.
+  document.querySelectorAll('details').forEach((section) => { section.open = true; });
   const pageWidth = Math.max(innerWidth, document.documentElement.scrollWidth);
   if (pageWidth > width + 1) result.errors.push(`page is ${pageWidth - width}px wider than the screen`);
 
@@ -233,7 +235,21 @@ if (!chromePath) {
 }
 
 const started = Date.now();
-const pages = findPages(site).sort();
+const forwards = new Map(findPages(site).flatMap((path) => {
+  const file = join(site, path.endsWith('/') ? `${path}index.html` : path);
+  const target = readFileSync(file, 'utf8').match(/http-equiv="refresh" content="0; url=([^"]+)"/)?.[1];
+  return target ? [[path, target]] : [];
+}));
+const pages = findPages(site).filter((path) => !forwards.has(path)).sort();
+forwards.forEach((target, path) => {
+  if (!pages.some((page) => base + page === target)) errors.add(`${path}  forwards to a missing page: ${target}`);
+});
+pages.forEach((path) => {
+  const html = readFileSync(join(site, path.endsWith('/') ? `${path}index.html` : path), 'utf8');
+  const image = html.match(/property="og:image" content="([^"]+)"/)?.[1];
+  const file = image && new URL(image, 'http://localhost').pathname.slice(base.length);
+  if (!file || !existsSync(join(site, file))) errors.add(`${path}  preview image is missing: ${image ?? 'none set'}`);
+});
 const profile = mkdtempSync(join(tmpdir(), 'site-check-'));
 await new Promise((done) => { server.listen(0, '127.0.0.1', done); });
 const origin = `http://127.0.0.1:${server.address().port}`;

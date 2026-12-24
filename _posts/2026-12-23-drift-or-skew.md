@@ -4,6 +4,7 @@ date: 2026-12-23 00:00:00 +0000
 description: "Two different problems can set off the same monitoring alert. Retraining fixes one and does nothing for the other. Includes a demo you can try."
 notes_from: 2025
 demo: drift-or-skew
+social_image: /assets/img/social/drift-or-skew.jpg
 tags:
   - mlops
   - monitoring

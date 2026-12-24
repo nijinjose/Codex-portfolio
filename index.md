@@ -9,8 +9,8 @@ permalink: /
 {% include home/impact.html %}
 {% include home/work.html %}
 {% include home/experience.html %}
-{% include home/tools.html %}
 {% include home/writing.html %}
+{% include home/tools.html %}
 {% include home/about.html %}
 {% include home/research.html %}
 {% include home/contact.html %}

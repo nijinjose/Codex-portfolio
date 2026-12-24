@@ -1,0 +1,17 @@
+---
+layout: null
+permalink: /writing/welcome-to-blog/
+---
+{% comment %} Keeps links to the article's old address working. {% endcomment %}
+{% assign target = '/writing/production-ready-machine-learning/' %}
+<!doctype html>
+<html lang="{{ site.lang }}">
+  <head>
+    <meta charset="utf-8">
+    <title>This page has moved</title>
+    <meta name="robots" content="noindex">
+    <link rel="canonical" href="{{ target | absolute_url }}">
+    <meta http-equiv="refresh" content="0; url={{ target | relative_url }}">
+  </head>
+  <body><p>This page has moved. <a href="{{ target | relative_url }}">Read the article</a>.</p></body>
+</html>
