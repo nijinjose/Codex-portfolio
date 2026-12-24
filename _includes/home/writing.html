@@ -2,17 +2,16 @@
   <div class="shell">
     <div class="section-heading">
       <div>
-        <p class="eyebrow">04 / Field notes</p>
+        <p class="eyebrow">03 / Field notes</p>
         <h2>Writing to make the work legible.</h2>
       </div>
-      <p>Practical notes about production ML, platform decisions and what changes when models meet real organisations.</p>
     </div>
 
     <div class="writing-list">
       {% for post in site.posts limit: 3 %}
         <a class="writing-row reveal" href="{{ post.url | relative_url }}">
           <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%d.%m.%Y' }}</time>
-          <div><h3>{{ post.title }}</h3><p>{{ post.description }}</p></div>
+          <div><h3>{{ post.title }}{% if post.demo %} <span class="row-label">Interactive</span>{% endif %}</h3><p>{{ post.description }}</p></div>
           <span>{{ post.content | number_of_words | divided_by: 200 | plus: 1 }} min <span class="icon icon-arrow-up-right" aria-hidden="true"></span></span>
         </a>
       {% endfor %}

@@ -8,13 +8,7 @@
   background: linear-gradient(180deg, transparent, var(--accent-soft) 52%, transparent);
 }
 
-.section-heading {
-  display: grid;
-  margin-bottom: clamp(36px, 4.4vw, 60px);
-  grid-template-columns: minmax(0, 1.1fr) minmax(280px, 0.6fr);
-  align-items: end;
-  gap: 48px;
-}
+.section-heading { margin-bottom: clamp(36px, 4.4vw, 60px); }
 
 .section-heading h2,
 .about-grid > div > h2,
@@ -31,13 +25,6 @@
 }
 
 .about-grid > div > h2 { font-size: clamp(2.1rem, 3.7vw, 3.35rem); }
-
-.section-heading > p {
-  margin-bottom: 2px;
-  color: var(--muted);
-  font-size: 16px;
-  line-height: 1.65;
-}
 
 .project-grid {
   display: grid;

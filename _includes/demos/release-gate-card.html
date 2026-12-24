@@ -1,0 +1,19 @@
+<article class="index-card demo-card gate-card reveal">
+  <div class="demo-card-copy">
+    <div class="index-card-meta">
+      <span>Interactive</span>
+      <span class="project-state"><i></i>Try it</span>
+    </div>
+    <p class="eyebrow">Model release</p>
+    <h2><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
+    <p>Change a new model’s test results, see what the gate decides, then see who is worse off without it.</p>
+    <span class="card-link" aria-hidden="true">Open the demo <span class="icon icon-arrow-up-right" aria-hidden="true"></span></span>
+  </div>
+  <div class="demo-card-preview" aria-hidden="true">
+    <p class="lab-caption"><strong>Is this model ready?</strong></p>
+    {% include demos/gate-track.html %}
+    <div class="demo-card-readout">
+      <span>Overall <b>−6%</b></span><span>Smallest group <b>+9%</b></span><span>Release <b class="is-held">Held</b></span>
+    </div>
+  </div>
+</article>

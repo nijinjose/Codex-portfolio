@@ -1,0 +1,53 @@
+<section class="lab shell" aria-label="Interactive demo: release gate" data-gate data-level="stable">
+  <noscript><p>This page has an interactive demo that needs JavaScript. The article below works without it.</p></noscript>
+  <div class="lab-frame">
+    <div class="lab-head"><span><i></i>RELEASE GATE</span><small>SIMULATED MODEL</small></div>
+    <div class="lab-modes" role="group" aria-label="Choose a gate">
+      <button type="button" data-gate-mode="full" aria-pressed="true"><strong>Full gate</strong><span>Every check, then a small trial</span></button>
+      <button type="button" data-gate-mode="overall" aria-pressed="false"><strong>Overall score only</strong><span>One number decides</span></button>
+    </div>
+    <div class="lab-body">
+      <div class="lab-panel gate-panel">
+        <p class="gate-title" id="gate-models">Try a model</p>
+        <div class="gate-models" role="group" aria-labelledby="gate-models">
+          <button type="button" data-gate-model="average">Better on average</button>
+          <button type="button" data-gate-model="slow">Accurate but slow</button>
+          <button type="button" data-gate-model="live">Live surprise</button>
+          <button type="button" data-gate-model="ready">Ready to go</button>
+        </div>
+        <div class="lab-readout">
+          <div><span>DECISION</span><strong data-gate-decision></strong></div>
+          <div><span>WHO GETS IT</span><strong data-gate-reach></strong></div>
+          <div><span>WORSE OFF</span><strong data-gate-harm></strong></div>
+        </div>
+        <p class="lab-message" role="status" data-gate-message></p>
+      </div>
+      <div class="gate-view">
+        {% include demos/gate-track.html %}
+        <div class="gate-checks">
+          <div class="gate-check" data-gate-check="overall" style="--limit: 0.5">
+            <label for="gate-overall">Overall error<small>Limit: no higher than now</small></label>
+            <span class="gate-slider"><input id="gate-overall" type="range" min="-10" max="10" value="-6"></span>
+            <output for="gate-overall"></output><em></em>
+          </div>
+          <div class="gate-check" data-gate-check="group" style="--limit: 0.4">
+            <label for="gate-group">Error for the smallest group<small>Limit: 2% higher</small></label>
+            <span class="gate-slider"><input id="gate-group" type="range" min="-10" max="20" value="9"></span>
+            <output for="gate-group"></output><em></em>
+          </div>
+          <div class="gate-check" data-gate-check="speed" style="--limit: 0.375">
+            <label for="gate-speed">Response time<small>Limit: 100 ms</small></label>
+            <span class="gate-slider"><input id="gate-speed" type="range" min="40" max="200" step="5" value="70"></span>
+            <output for="gate-speed"></output><em></em>
+          </div>
+          <div class="gate-check" data-gate-check="trial" style="--limit: 0.4">
+            <label for="gate-trial">Error in the 5% trial<small>Limit: 2% higher</small></label>
+            <span class="gate-slider"><input id="gate-trial" type="range" min="-10" max="20" value="-4"></span>
+            <output for="gate-trial"></output><em></em>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<script src="{{ '/assets/js/release-gate.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>

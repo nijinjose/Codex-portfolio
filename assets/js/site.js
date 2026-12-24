@@ -91,19 +91,6 @@
   updateHeader();
   window.addEventListener('scroll', updateHeader, { passive: true });
 
-  const normalisePath = (value) => {
-    const path = new URL(value, window.location.href).pathname.replace(/index\.html$/, '');
-    return path.endsWith('/') ? path : `${path}/`;
-  };
-
-  nav?.querySelectorAll('a[href]').forEach((link) => {
-    const target = new URL(link.href, window.location.href);
-    const isSectionLink = Boolean(target.hash);
-    if (!isSectionLink && normalisePath(link.href) === normalisePath(window.location.href)) {
-      link.setAttribute('aria-current', 'page');
-    }
-  });
-
   const sectionLinks = [...(nav?.querySelectorAll('a[href*="#"]') ?? [])]
     .map((link) => ({ link, section: document.getElementById(new URL(link.href).hash.slice(1)) }))
     .filter(({ section }) => section);

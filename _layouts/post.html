@@ -21,6 +21,7 @@ layout: default
 </section>
 
 {% if page.demo == 'drift-or-skew' %}{% include demos/drift-or-skew.html %}{% endif %}
+{% if page.demo == 'release-gate' %}{% include demos/release-gate.html %}{% endif %}
 
 <div class="article-shell shell">
   <article class="article-body prose" data-article-body>
@@ -38,3 +39,5 @@ layout: default
     </div>
   </aside>
 </div>
+
+{% include next.html %}

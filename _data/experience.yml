@@ -1,5 +1,6 @@
 # Jobs shown in the Experience section, newest first.
-# location and highlights are optional. Logos live in assets/img/companies.
+# location, highlights and the logo lines are optional. Logos live in assets/img/companies.
+# earlier: true shortens a job to one line that opens for the detail.
 
 - company: "Hastings Direct"
   location: "London"
@@ -46,21 +47,15 @@
 - company: "ITTStar Consulting"
   role: "Associate Data Scientist"
   dates: "2021 — 2022"
+  earlier: true
   summary: "Worked across healthcare data, computer vision and business intelligence on AWS."
   highlights:
     - "Built HealthLake-based predictive models for insurance cost estimation."
     - "Delivered a Rekognition vision workflow with 82% detection accuracy."
     - "Raised analytics engagement by 40% through QuickSight and Glue dashboards."
-  logo: ittstar.png
-  logo_on_dark: ittstar-on-dark.png
-  logo_width: 68
-  logo_height: 45
 
 - company: "Ethna Attributes"
   role: "Engineering Intern"
   dates: "2019 — 2020"
+  earlier: true
   summary: "Developed machine-learning approaches for predictive maintenance and tool-wear analysis, leading to published conference research."
-  logo: ethna-attributes.png
-  logo_on_dark: ethna-attributes-on-dark.png
-  logo_width: 92
-  logo_height: 38

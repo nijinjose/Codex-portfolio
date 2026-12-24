@@ -2,6 +2,7 @@
 title: "What I mean by production-ready machine learning"
 date: 2024-04-21 00:00:00 +0000
 description: "A model is only one component. Production readiness comes from the feedback loops, controls and operational choices around it."
+social_image: /assets/img/social/production-ready.jpg
 tags:
   - mlops
   - responsible-ai

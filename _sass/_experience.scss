@@ -1,4 +1,6 @@
 .timeline {
+  --date-column: 136px;
+  --column-gap: clamp(40px, 6vw, 84px);
   border-top: 1px solid var(--line-strong);
 }
 
@@ -6,8 +8,9 @@
   display: grid;
   padding-block: 38px;
   border-bottom: 1px solid var(--line);
-  grid-template-columns: 104px 136px minmax(0, 1fr);
-  gap: 30px;
+  grid-template-columns: var(--date-column) minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  gap: 14px var(--column-gap);
 }
 
 .timeline-date {
@@ -17,7 +20,8 @@
   letter-spacing: 0.03em;
 }
 
-/* Company logos have transparent backgrounds, with a light-lettered file for the dark theme. */
+/* Logos sit under the date, so a job without one leaves no gap. They have transparent
+   backgrounds, with a light-lettered file for the dark theme. */
 .timeline-logo {
   display: flex;
   min-height: 46px;
@@ -32,6 +36,8 @@
 
 .timeline-copy {
   display: grid;
+  grid-row: 1 / span 2;
+  grid-column: 2;
   grid-template-columns: minmax(0, 0.72fr) minmax(320px, 1fr);
   gap: 0 60px;
   grid-template-rows: auto auto 1fr;
@@ -68,14 +74,16 @@
   list-style: none;
 }
 
-.timeline-copy li {
+.timeline-copy li,
+.earlier li {
   position: relative;
   padding: 0 0 12px 20px;
   color: var(--muted);
   font-size: var(--text-body);
 }
 
-.timeline-copy li::before {
+.timeline-copy li::before,
+.earlier li::before {
   position: absolute;
   top: 12px;
   left: 0;
@@ -89,4 +97,81 @@
 .timeline-copy:not(:has(ul)) > p:not(.role-company) {
   grid-row: 1 / span 3;
   grid-column: 2;
+}
+
+/* The oldest jobs: one line each, opened for the detail. */
+.earlier {
+  padding-top: 38px;
+  border-bottom: 1px solid var(--line);
+}
+
+.earlier > p {
+  margin-bottom: 14px;
+  color: var(--text-soft);
+  font-family: var(--mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.earlier details { border-top: 1px solid var(--line); }
+
+.earlier summary {
+  display: grid;
+  padding-block: 18px;
+  grid-template-columns: var(--date-column) minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 4px var(--column-gap);
+  list-style: none;
+  cursor: pointer;
+}
+
+.earlier summary::-webkit-details-marker { display: none; }
+
+.earlier summary::after {
+  color: var(--muted);
+  font-family: var(--mono);
+  content: "+";
+  transition: transform 220ms var(--ease), color 180ms ease;
+}
+
+.earlier details[open] summary::after { transform: rotate(45deg); }
+.earlier summary:hover strong,
+.earlier summary:hover::after { color: var(--accent); }
+
+.earlier-role {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 14px;
+}
+
+.earlier-role strong {
+  font-size: 17px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  transition: color 180ms ease;
+}
+
+.earlier-role span {
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+
+.earlier details > div {
+  max-width: 640px;
+  margin-left: calc(var(--date-column) + var(--column-gap));
+  padding-bottom: 22px;
+}
+
+.earlier details p {
+  margin-bottom: 14px;
+  color: var(--text-soft);
+  font-size: var(--text-body);
+}
+
+.earlier ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
