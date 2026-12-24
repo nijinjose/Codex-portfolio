@@ -288,7 +288,7 @@
 .demo-card-preview .lab-caption { margin-top: 0; }
 .demo-card-preview .key-live { --key: var(--danger); }
 
-.demo-card-preview svg {
+.demo-card-preview > svg {
   width: 100%;
   height: 100%;
   min-height: 170px;
@@ -297,7 +297,7 @@
   background: linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0 / 25% 100%;
 }
 
-.demo-card-preview path { fill: none; stroke-width: 2; vector-effect: non-scaling-stroke; }
+.demo-card-preview > svg path { fill: none; stroke-width: 2; vector-effect: non-scaling-stroke; }
 .demo-card-preview .demo-training { stroke: var(--cyan); stroke-dasharray: 6 5; }
 .demo-card-preview .demo-line { stroke: var(--danger); }
 .demo-card-preview .demo-area { fill: var(--danger); opacity: 0.18; }

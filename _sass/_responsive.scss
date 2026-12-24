@@ -66,6 +66,8 @@
 
   .lab-body { grid-template-columns: 1fr; }
   .lab-panel { border-top: 1px solid var(--line); border-left: 0; }
+  .lab-body:has(.gate-view) { grid-template-columns: 1fr; }
+  .gate-panel { border-top: 0; border-right: 0; border-bottom: 1px solid var(--line); }
   .lab-message { min-height: 52px; }
 }
 
@@ -273,6 +275,10 @@
   .lab-caption strong { width: 100%; }
   .lab-chart { height: 130px; }
   .lab-message { min-height: 76px; }
+  .gate-view { padding: 24px 18px 8px; }
+  .gate-check { padding-block: 14px; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 14px; }
+  .gate-check label { grid-row: span 2; }
+  .gate-check .gate-slider { grid-row: 3; grid-column: 1 / -1; }
 
   .proof-grid strong { font-size: 1.35rem; }
   .proof-grid span { font-size: var(--text-xs); }
